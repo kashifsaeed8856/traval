@@ -12,35 +12,40 @@ export function Header() {
   const [isScrolled, setIsScrolled] = useState(false);
 
   useEffect(() => {
-    const updateScrollState = () => setIsScrolled(window.scrollY > 24);
+    const updateScrollState = () => {
+      const scrollY = window.scrollY;
+      setIsScrolled((currentlyScrolled) => currentlyScrolled ? scrollY > 12 : scrollY > 48);
+    };
     updateScrollState();
     window.addEventListener("scroll", updateScrollState, { passive: true });
     return () => window.removeEventListener("scroll", updateScrollState);
   }, []);
 
   return (
-    <header className={`sticky top-0 z-50 transition-[background-color,box-shadow] duration-300 ${isScrolled ? "bg-white shadow-[0_8px_24px_rgba(0,0,0,0.08)]" : "bg-transparent shadow-none"}`}>
-      <div aria-hidden={isScrolled} inert={isScrolled} className={`overflow-hidden transition-[max-height,opacity] duration-300 ease-out ${isScrolled ? "max-h-0 opacity-0" : "max-h-16 opacity-100"}`}>
+    <>
+      <div className="relative z-[60]">
         <TopInformationBar />
       </div>
-      <div className="mx-auto flex min-h-[74px] w-full items-center justify-between gap-3 px-4 sm:px-6 nav:w-[80vw] nav:grid nav:grid-cols-[auto_1fr_auto] nav:gap-3 nav:px-5 xl:grid-cols-[1fr_auto_1fr] xl:gap-3 xl:px-6">
-        <div className="flex min-w-0 items-center gap-2 nav:justify-self-start">
-          <MobileNavigation />
-          <Link href="/" aria-label="Salman Sports home" className="shrink-0 rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-red-600">
-            <Image
-              src="/images/logo.png"
-              alt="Salman Sports"
-              width={458}
-              height={117}
-              priority
-              className="h-auto w-[154px] sm:w-[184px] nav:w-[190px] xl:w-[230px]"
-            />
-          </Link>
-        </div>
+      <header className={`sticky top-0 z-50 transition-[background-color,box-shadow] duration-300 ${isScrolled ? "bg-white shadow-[0_8px_24px_rgba(0,0,0,0.08)]" : "bg-transparent shadow-none"}`}>
+        <div className="mx-auto flex min-h-[74px] w-full items-center justify-between gap-3 px-4 sm:px-6 nav:w-[80vw] nav:grid nav:grid-cols-[auto_1fr_auto] nav:gap-3 nav:px-5 xl:grid-cols-[1fr_auto_1fr] xl:gap-3 xl:px-6">
+          <div className="flex min-w-0 items-center gap-2 nav:justify-self-start">
+            <MobileNavigation />
+            <Link href="/" aria-label="Salman Sports home" className="shrink-0 rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-red-600">
+              <Image
+                src="/images/logo.png"
+                alt="Salman Sports"
+                width={458}
+                height={117}
+                priority
+                className="h-auto w-[154px] sm:w-[184px] nav:w-[190px] xl:w-[230px]"
+              />
+            </Link>
+          </div>
 
-        <Navigation />
-        <HeaderActions />
-      </div>
-    </header>
+          <Navigation />
+          <HeaderActions />
+        </div>
+      </header>
+    </>
   );
 }

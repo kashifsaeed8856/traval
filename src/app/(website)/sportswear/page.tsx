@@ -1,7 +1,12 @@
 import type { Metadata } from "next";
+import { SportsCategoryFrame } from "@/components/shared/SportsCategoryFrame";
 
-export const metadata: Metadata = { title: "Sportswear" };
+export const metadata: Metadata = {
+  title: "Sportswear",
+  description: "Explore cricket, football, PSL, IPL, basketball, and other team jerseys at Salman Sports.",
+  alternates: { canonical: "/sportswear" },
+};
 
 export default function SportswearPage() {
-  return <main className="mx-auto w-full max-w-7xl px-6 py-16"><h1 className="text-3xl font-semibold tracking-tight">Sportswear</h1></main>;
+  return <SportsCategoryFrame title="Sportswear" />;
 }

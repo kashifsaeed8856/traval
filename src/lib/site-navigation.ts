@@ -16,11 +16,13 @@ export const navigationItems: NavigationItem[] = [
   {
     id: "sports",
     label: "Sports",
+    href: "/sports",
     items: catalogCategories.sports.map(({ label, slug }) => ({ label, href: `/sports/${slug}` })),
   },
   {
     id: "sportswear",
     label: "Sportswear",
+    href: "/sportswear",
     items: catalogCategories.sportswear.map(({ label, slug }) => ({ label, href: `/sportswear/${slug}` })),
   },
   { id: "football", label: "Football", href: "/football" },
@@ -28,6 +30,7 @@ export const navigationItems: NavigationItem[] = [
   {
     id: "casual",
     label: "Casual",
+    href: "/casual",
     items: catalogCategories.casual.map(({ label, slug }) => ({ label, href: `/casual/${slug}` })),
   },
   { id: "custom-kits", label: "Custom kits", href: "/teams" },

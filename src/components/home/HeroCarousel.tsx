@@ -14,6 +14,12 @@ const slideColors: Record<HomeHeroSlide["theme"], { color: string; heading: stri
   asia: { color: "#073f32", heading: "#073f32" },
   united: { color: "#d8c54f", heading: "#9a7910" },
 };
+const cornerDotPositions = [
+  [1, 1], [1, 2], [1, 3], [1, 4],
+  [2, 1], [2, 2], [2, 3],
+  [3, 1], [3, 2],
+  [4, 1],
+] as const;
 
 export function HeroCarousel() {
   const [activeIndex, setActiveIndex] = useState(0);
@@ -71,22 +77,20 @@ export function HeroCarousel() {
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -left-1 -top-[114px] z-[1] h-[clamp(5rem,6vw,6rem)] w-[clamp(5rem,6vw,6rem)] opacity-85"
-        style={{
-          backgroundImage: `radial-gradient(circle, ${palette.color} 5px, transparent 5.5px)`,
-          backgroundSize: "24px 24px",
-          clipPath: "polygon(0 0, 100% 0, 0 100%)",
-        }}
-      />
+        className="pointer-events-none absolute left-0 -top-[94px] z-[1] grid h-[72px] w-[72px] grid-cols-4 grid-rows-4 gap-[6px] opacity-85"
+      >
+        {cornerDotPositions.map(([row, column]) => (
+          <span key={`top-${row}-${column}`} className="size-3 rounded-full" style={{ backgroundColor: palette.color, gridRowStart: row, gridColumnStart: column }} />
+        ))}
+      </div>
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -bottom-1 right-0 z-[1] h-[clamp(5rem,6vw,6rem)] w-[clamp(5rem,6vw,6rem)] opacity-85"
-        style={{
-          backgroundImage: `radial-gradient(circle, ${palette.color} 5px, transparent 5.5px)`,
-          backgroundSize: "24px 24px",
-          clipPath: "polygon(100% 0, 100% 100%, 0 100%)",
-        }}
-      />
+        className="pointer-events-none absolute bottom-0 right-0 z-[1] grid h-[72px] w-[72px] grid-cols-4 grid-rows-4 gap-[6px] opacity-85"
+      >
+        {cornerDotPositions.map(([row, column]) => (
+          <span key={`bottom-${row}-${column}`} className="size-3 rounded-full" style={{ backgroundColor: palette.color, gridRowStart: 5 - row, gridColumnStart: 5 - column }} />
+        ))}
+      </div>
 
       <div className="relative mx-auto flex min-h-[calc(100svh-114px)] max-w-[1600px] flex-col px-4 pb-16 pt-2 sm:px-8 lg:block lg:h-full lg:min-h-0 lg:w-[80vw] lg:max-w-none lg:px-0 lg:pb-0 lg:pt-0">
         <div className={`relative z-10 order-2 mx-auto max-w-[620px] pt-1 lg:absolute lg:top-1/2 lg:order-none lg:mx-0 lg:max-w-none lg:-translate-y-1/2 lg:pt-0 ${textOffset}`}>

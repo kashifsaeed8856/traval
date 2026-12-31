@@ -7,7 +7,7 @@ export function Footer() {
   return (
     <>
     <footer className="border-t border-zinc-200 bg-white text-[14px] font-normal leading-[23px] text-[#111]" style={{ fontFamily: "Lato, sans-serif" }}>
-      <div className="mx-auto max-w-[1400px] px-5 pb-9 pt-12 sm:px-8 sm:pt-16 lg:px-10 lg:pb-10">
+      <div className="mx-auto max-w-[1400px] px-5 pb-9 pt-12 sm:px-8 sm:pt-16 lg:px-10 lg:pb-10 nav:w-[80vw] nav:max-w-none nav:px-5">
         <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.5fr_0.8fr_0.9fr] lg:gap-16">
           <section aria-labelledby="footer-company-heading" className="max-w-md">
             <Link href="/" aria-label="Salman Sports home" className="inline-flex rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-red-600">

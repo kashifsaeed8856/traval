@@ -41,16 +41,23 @@ export function MobileNavigation() {
           >
             {navigationItems.map((item) => item.items ? (
               <section key={item.id} className="border-b border-zinc-100">
-                <button
-                  type="button"
-                  aria-expanded={expandedMenu === item.id}
-                  aria-controls={`mobile-${item.id}-links`}
-                  onClick={() => setExpandedMenu(expandedMenu === item.id ? null : item.id)}
-                  className="flex min-h-12 w-full items-center justify-between text-left text-xs font-bold uppercase tracking-[0.13em] text-zinc-900"
-                >
-                  {item.label}
-                  <ChevronDown className={`size-4 text-zinc-500 transition-transform ${expandedMenu === item.id ? "rotate-180" : ""}`} aria-hidden="true" />
-                </button>
+                <div className="flex min-h-12 items-center justify-between gap-3">
+                  {item.href ? (
+                    <Link href={item.href} aria-current={pathname === item.href ? "page" : undefined} onClick={() => setIsOpen(false)} className={`text-xs font-bold uppercase tracking-[0.13em] transition-colors hover:text-red-600 ${pathname === item.href ? "text-red-600" : "text-zinc-900"}`}>
+                      {item.label}
+                    </Link>
+                  ) : <span className="text-xs font-bold uppercase tracking-[0.13em] text-zinc-900">{item.label}</span>}
+                  <button
+                    type="button"
+                    aria-label={`${expandedMenu === item.id ? "Close" : "Open"} ${item.label} categories`}
+                    aria-expanded={expandedMenu === item.id}
+                    aria-controls={`mobile-${item.id}-links`}
+                    onClick={() => setExpandedMenu(expandedMenu === item.id ? null : item.id)}
+                    className="grid size-10 place-items-center rounded-sm text-zinc-500 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-red-600"
+                  >
+                    <ChevronDown className={`size-4 transition-transform ${expandedMenu === item.id ? "rotate-180" : ""}`} aria-hidden="true" />
+                  </button>
+                </div>
                 {expandedMenu === item.id && (
                   <div id={`mobile-${item.id}-links`} className="grid gap-1 pb-3 pl-3">
                     {item.items.map((link) => (

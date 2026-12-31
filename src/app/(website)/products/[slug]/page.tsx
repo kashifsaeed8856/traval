@@ -16,7 +16,14 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params;
   const product = getHomeProduct(slug);
-  return { title: product?.name ?? "Product" };
+  const title = product?.name ?? "Sports Product";
+  return {
+    title,
+    description: product
+      ? `Explore ${title} from Salman Sports. Check product details and ask our team about sizing and customization.`
+      : "Browse sports jerseys and custom teamwear from Salman Sports.",
+    alternates: { canonical: `/products/${slug}` },
+  };
 }
 
 export default async function ProductPage({ params }: PageProps) {

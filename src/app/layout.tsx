@@ -7,9 +7,9 @@ import "./globals.css";
 const geist = localFont({ src: "../../public/fonts/geist-latin-variable.woff2", variable: "--font-geist-sans", display: "swap", weight: "100 900" });
 
 export const metadata: Metadata = {
-  title: { default: "Sports Hub", template: "%s | Sports Hub" },
-  description: "A modern home for sports news, fixtures, results, and standings.",
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"),
+  title: { default: "Salman Sports", template: "%s | Salman Sports" },
+  description: "Shop cricket gear, football kits, sports jerseys, and custom teamwear from Salman Sports.",
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "https://salmansports.com"),
 };
 export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: "#ffffff" };
 
