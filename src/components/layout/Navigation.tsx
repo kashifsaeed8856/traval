@@ -1,0 +1,92 @@
+"use client";
+
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { useState } from "react";
+import { ChevronDown } from "lucide-react";
+import { navigationItems } from "@/lib/site-navigation";
+import { cn } from "@/lib/utils";
+
+export function Navigation() {
+  const pathname = usePathname();
+  const [openMenu, setOpenMenu] = useState<string | null>(null);
+
+  return (
+    <nav aria-label="Main navigation" className="hidden h-full items-center justify-center gap-[clamp(0.8rem,1.35vw,1.45rem)] nav:flex">
+      {navigationItems.map((item) => {
+        const active = item.href === pathname || item.items?.some((link) => link.href === pathname);
+        const expanded = openMenu === item.id;
+
+        if (!item.items?.length && item.href) {
+          return (
+            <Link
+              key={item.id}
+              href={item.href}
+              aria-current={active ? "page" : undefined}
+              className={cn(
+                "group relative whitespace-nowrap py-7 text-[9px] font-bold uppercase tracking-[0.08em] transition-colors hover:text-red-600 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-red-600 sm:text-[10px] xl:text-[11px] xl:tracking-[0.1em]",
+                active ? "text-red-600" : "text-zinc-900",
+              )}
+            >
+              {item.label}
+              <span className={cn("absolute inset-x-0 bottom-[18px] h-[2px] origin-left bg-red-600 transition-transform duration-200", active ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100")} />
+            </Link>
+          );
+        }
+
+        return (
+          <div
+            key={item.id}
+            className="relative flex h-full items-center"
+            onMouseEnter={() => setOpenMenu(item.id)}
+            onMouseLeave={() => setOpenMenu(null)}
+            onBlur={(event) => {
+              if (!event.currentTarget.contains(event.relatedTarget)) setOpenMenu(null);
+            }}
+            onKeyDown={(event) => {
+              if (event.key === "Escape") setOpenMenu(null);
+            }}
+          >
+            <button
+              type="button"
+              aria-expanded={expanded}
+              aria-controls={`${item.id}-menu`}
+              onClick={(event) => setOpenMenu(event.detail === 0 && expanded ? null : item.id)}
+              className={cn(
+                "group flex items-center gap-1.5 whitespace-nowrap py-7 text-[9px] font-bold uppercase tracking-[0.08em] transition-colors hover:text-red-600 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-red-600 sm:text-[10px] xl:text-[11px] xl:tracking-[0.1em]",
+                active || expanded ? "text-red-600" : "text-zinc-900",
+              )}
+            >
+              {item.label}
+              <ChevronDown aria-hidden="true" className={cn("size-3 shrink-0 transition-transform duration-200", expanded && "rotate-180")} />
+              <span className={cn("absolute bottom-[18px] left-0 right-4 h-[2px] origin-left bg-red-600 transition-transform duration-200", active ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100")} />
+            </button>
+            <div
+              id={`${item.id}-menu`}
+              aria-hidden={!expanded}
+              className={cn(
+                "absolute left-1/2 top-[calc(100%-8px)] z-50 w-max min-w-0 max-w-[min(92vw,20rem)] -translate-x-1/2 rounded-xl border border-zinc-200 bg-white p-2 shadow-[0_18px_48px_rgba(0,0,0,0.14)] transition duration-150 ease-out",
+                expanded ? "visible translate-y-0 opacity-100" : "invisible translate-y-2 opacity-0",
+              )}
+            >
+              {item.items?.map((link) => (
+                <Link
+                  key={`${item.id}-${link.label}`}
+                  href={link.href}
+                  tabIndex={expanded ? 0 : -1}
+                  onClick={() => setOpenMenu(null)}
+                  className={cn(
+                    "block whitespace-nowrap rounded-md px-3 py-2.5 text-sm font-medium text-zinc-700 transition-colors hover:bg-white hover:text-red-700 focus-visible:bg-white focus-visible:text-red-700 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-red-500",
+                    pathname === link.href && "font-semibold text-red-700",
+                  )}
+                >
+                  {link.label}
+                </Link>
+              ))}
+            </div>
+          </div>
+        );
+      })}
+    </nav>
+  );
+}

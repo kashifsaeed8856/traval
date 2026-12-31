@@ -1,0 +1,2 @@
+"use client";
+export default function ErrorPage({ reset }: { error: Error & { digest?: string }; reset: () => void }) { return <main className="mx-auto flex min-h-screen max-w-7xl flex-col items-start justify-center px-6"><h1 className="text-2xl font-semibold">Something went wrong</h1><p className="mt-2 text-muted-foreground">An unexpected error occurred while loading this page.</p><button className="mt-6 rounded-md border px-4 py-2 text-sm" onClick={reset}>Try again</button></main>; }
