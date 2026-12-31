@@ -23,10 +23,10 @@ export function Header() {
 
   return (
     <>
-      <div className="relative z-[60] bg-white">
+      <div className="relative z-[60]">
         <TopInformationBar />
       </div>
-      <header className={`sticky top-0 z-50 bg-white transition-[box-shadow] duration-300 ${isScrolled ? "shadow-[0_8px_24px_rgba(0,0,0,0.08)]" : "shadow-none"}`}>
+      <header className={`sticky top-0 z-50 transition-[background-color,box-shadow] duration-300 ${isScrolled ? "bg-white shadow-[0_8px_24px_rgba(0,0,0,0.08)]" : "bg-transparent shadow-none"}`}>
         <div className="mx-auto flex min-h-16 w-full items-center justify-between gap-1 px-3 sm:min-h-[74px] sm:gap-3 sm:px-6 nav:w-[80vw] nav:grid nav:grid-cols-[auto_1fr_auto] nav:gap-3 nav:px-5 xl:grid-cols-[1fr_auto_1fr] xl:gap-3 xl:px-6">
           <div className="flex min-w-0 items-center gap-2 nav:justify-self-start">
             <MobileNavigation />
