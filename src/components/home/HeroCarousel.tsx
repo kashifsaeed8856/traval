@@ -105,18 +105,20 @@ export function HeroCarousel() {
               aria-live="polite"
               className="text-left"
             >
-              <h1 className="m-0 flex flex-col leading-[1.04]">
-                {slide.headingLines.map((line, index) => (
-                  <span
-                    key={`${slide.id}-${line}`}
-                    style={{ fontFamily: '"Arial Narrow", Arial, sans-serif', color: slide.accentLine === index ? palette.heading : "#161616", wordSpacing: "normal" }}
-                    className={`${index === 0 ? "text-[clamp(2.75rem,4.5vw,5.5rem)] tracking-normal" : slide.accentSize === "large" ? "mt-2 whitespace-nowrap text-[clamp(2.35rem,3.7vw,4.5rem)] tracking-normal" : "mt-2 whitespace-nowrap text-[clamp(1.95rem,3vw,3.7rem)] tracking-normal"} font-extrabold`}
-                  >
-                    {line}
-                  </span>
-                ))}
-                <span style={{ fontFamily: 'Impact, "Arial Narrow", sans-serif', color: "#fff", WebkitTextStroke: "1px #555", wordSpacing: "0.08em" }} className="mt-3 text-[clamp(1.9rem,2.8vw,3.3rem)] font-normal tracking-[-0.01em]">{slide.year}</span>
-              </h1>
+              <Link href={`/products/${slide.slug}`} aria-label={`View ${slide.product}`} className="block w-fit rounded-sm transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-red-600">
+                <h1 className="m-0 flex flex-col leading-[1.04]">
+                  {slide.headingLines.map((line, index) => (
+                    <span
+                      key={`${slide.id}-${line}`}
+                      style={{ fontFamily: '"Arial Narrow", Arial, sans-serif', color: slide.accentLine === index ? palette.heading : "#161616", wordSpacing: "normal" }}
+                      className={`${index === 0 ? "text-[clamp(2.75rem,4.5vw,5.5rem)] tracking-normal" : slide.accentSize === "large" ? "mt-2 whitespace-nowrap text-[clamp(2.35rem,3.7vw,4.5rem)] tracking-normal" : "mt-2 whitespace-nowrap text-[clamp(1.95rem,3vw,3.7rem)] tracking-normal"} font-extrabold`}
+                    >
+                      {line}
+                    </span>
+                  ))}
+                  <span style={{ fontFamily: 'Impact, "Arial Narrow", sans-serif', color: "#fff", WebkitTextStroke: "1px #555", wordSpacing: "0.08em" }} className="mt-3 text-[clamp(1.9rem,2.8vw,3.3rem)] font-normal tracking-[-0.01em]">{slide.year}</span>
+                </h1>
+              </Link>
             </motion.div>
           </AnimatePresence>
         </div>
