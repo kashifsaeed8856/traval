@@ -105,7 +105,7 @@ export function HeroCarousel() {
               aria-live="polite"
               className="text-left"
             >
-              <h1 className="m-0 flex flex-col leading-[0.98]">
+              <h1 className="m-0 flex flex-col leading-[1.04]">
                 {slide.headingLines.map((line, index) => (
                   <span
                     key={`${slide.id}-${line}`}
