@@ -148,11 +148,11 @@ export function HeroCarousel() {
         </div>
       </div>
 
-      <button type="button" aria-label="Previous featured jersey" onClick={() => goTo(activeIndex - 1)} className="absolute left-3 top-[52%] z-20 grid size-10 -translate-y-1/2 place-items-center text-[#d5d8de] opacity-80 transition-colors hover:text-[#9ca3af] hover:opacity-100 focus-visible:text-zinc-700 focus-visible:opacity-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-600 sm:size-12 lg:left-4">
-        <ChevronLeft aria-hidden="true" className="size-7 stroke-[1.25]" />
+      <button type="button" aria-label="Previous featured jersey" onClick={() => goTo(activeIndex - 1)} className="absolute left-5 top-[52%] z-20 grid size-11 -translate-y-1/2 place-items-center rounded-full border border-zinc-200/80 bg-white/90 text-zinc-600 shadow-sm transition-colors hover:border-red-500 hover:bg-white hover:text-red-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-600 sm:size-12 lg:left-[calc(10vw+12px)]">
+        <ChevronLeft aria-hidden="true" className="size-6 stroke-[1.8]" />
       </button>
-      <button type="button" aria-label="Next featured jersey" onClick={() => goTo(activeIndex + 1)} className="absolute right-3 top-[52%] z-20 grid size-10 -translate-y-1/2 place-items-center text-[#d5d8de] opacity-80 transition-colors hover:text-[#9ca3af] hover:opacity-100 focus-visible:text-zinc-700 focus-visible:opacity-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-600 sm:size-12 lg:right-4">
-        <ChevronRight aria-hidden="true" className="size-7 stroke-[1.25]" />
+      <button type="button" aria-label="Next featured jersey" onClick={() => goTo(activeIndex + 1)} className="absolute right-5 top-[52%] z-20 grid size-11 -translate-y-1/2 place-items-center rounded-full border border-zinc-200/80 bg-white/90 text-zinc-600 shadow-sm transition-colors hover:border-red-500 hover:bg-white hover:text-red-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-600 sm:size-12 lg:right-[calc(10vw+12px)]">
+        <ChevronRight aria-hidden="true" className="size-6 stroke-[1.8]" />
       </button>
     </section>
   );
