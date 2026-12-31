@@ -17,5 +17,6 @@
   --breakpoint-nav: 64rem;
 }
 
+html, body { margin: 0; padding: 0; }
 * { border-color: var(--border); }
 body { background: var(--background); color: var(--foreground); font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif; }

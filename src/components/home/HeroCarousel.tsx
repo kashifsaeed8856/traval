@@ -67,12 +67,12 @@ export function HeroCarousel() {
     >
       <motion.div
         aria-hidden="true"
-        className="pointer-events-none absolute -top-[114px] right-0 hidden h-[calc(100%+114px)] w-full lg:block"
+        className="pointer-events-none absolute -top-[120px] right-0 hidden h-[calc(100%+120px)] w-full lg:block"
         style={{ backgroundColor: palette.color, clipPath: "polygon(65% 0, 100% 0, 80% 100%, 46% 100%)" }}
       />
       <motion.div
         aria-hidden="true"
-        className="pointer-events-none absolute -top-[114px] right-0 h-[calc(430px+114px)] w-full lg:hidden"
+        className="pointer-events-none absolute -top-[120px] right-0 h-[calc(430px+120px)] w-full lg:hidden"
         style={{ backgroundColor: palette.color, clipPath: "polygon(38% 0, 100% 0, 80% 100%, 20% 100%)" }}
       />
       <div
