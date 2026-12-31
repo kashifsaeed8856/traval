@@ -148,10 +148,10 @@ export function HeroCarousel() {
         </div>
       </div>
 
-      <button type="button" aria-label="Previous featured jersey" onClick={() => goTo(activeIndex - 1)} className="absolute left-5 top-[52%] z-20 grid size-11 -translate-y-1/2 place-items-center rounded-full border border-zinc-200/80 bg-white/90 text-zinc-600 shadow-sm transition-colors hover:border-red-500 hover:bg-white hover:text-red-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-600 sm:size-12 lg:left-[calc(10vw+12px)]">
+      <button type="button" aria-label="Previous featured jersey" onClick={() => goTo(activeIndex - 1)} className="absolute left-3 top-[52%] z-20 grid size-11 -translate-y-1/2 place-items-center rounded-full border border-zinc-200/80 bg-white/90 text-zinc-600 shadow-sm transition-colors hover:border-red-500 hover:bg-white hover:text-red-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-600 sm:left-5 sm:size-12">
         <ChevronLeft aria-hidden="true" className="size-6 stroke-[1.8]" />
       </button>
-      <button type="button" aria-label="Next featured jersey" onClick={() => goTo(activeIndex + 1)} className="absolute right-5 top-[52%] z-20 grid size-11 -translate-y-1/2 place-items-center rounded-full border border-zinc-200/80 bg-white/90 text-zinc-600 shadow-sm transition-colors hover:border-red-500 hover:bg-white hover:text-red-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-600 sm:size-12 lg:right-[calc(10vw+12px)]">
+      <button type="button" aria-label="Next featured jersey" onClick={() => goTo(activeIndex + 1)} className="absolute right-3 top-[52%] z-20 grid size-11 -translate-y-1/2 place-items-center rounded-full border border-zinc-200/80 bg-white/90 text-zinc-600 shadow-sm transition-colors hover:border-red-500 hover:bg-white hover:text-red-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-600 sm:right-5 sm:size-12">
         <ChevronRight aria-hidden="true" className="size-6 stroke-[1.8]" />
       </button>
     </section>
