@@ -77,7 +77,7 @@ export function HeroCarousel() {
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute left-0 -top-[94px] z-[1] grid h-[72px] w-[72px] grid-cols-4 grid-rows-4 gap-[6px] opacity-85"
+        className="pointer-events-none absolute left-0 top-0 z-[1] grid h-[72px] w-[72px] grid-cols-4 grid-rows-4 gap-[6px] opacity-85"
       >
         {cornerDotPositions.map(([row, column]) => (
           <span key={`top-${row}-${column}`} className="size-3 rounded-full" style={{ backgroundColor: palette.color, gridRowStart: row, gridColumnStart: column }} />

@@ -66,14 +66,14 @@ export function HeaderActions() {
   }
 
   return (
-    <div className="relative flex items-center justify-end gap-1 sm:gap-2 xl:justify-self-end">
+    <div className="relative flex items-center justify-end gap-0 sm:gap-2 xl:justify-self-end">
       <button
         type="button"
         aria-label={searchOpen ? "Close search" : "Open search"}
         aria-expanded={searchOpen}
         aria-controls="header-search-panel"
         onClick={toggleSearch}
-        className="grid size-10 place-items-center rounded-full text-zinc-800 transition-colors hover:bg-zinc-100 hover:text-red-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-600"
+        className="grid size-9 place-items-center rounded-full text-zinc-800 transition-colors hover:bg-zinc-100 hover:text-red-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-600 sm:size-10"
       >
         {searchOpen ? <X aria-hidden="true" className="size-[19px]" /> : <Search aria-hidden="true" className="size-[19px]" />}
       </button>
@@ -84,7 +84,7 @@ export function HeaderActions() {
         aria-expanded={wishlistOpen}
         aria-controls="header-wishlist-panel"
         onClick={toggleWishlist}
-        className="relative grid size-10 place-items-center rounded-full text-zinc-800 transition-colors hover:bg-zinc-100 hover:text-red-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-600"
+        className="relative grid size-9 place-items-center rounded-full text-zinc-800 transition-colors hover:bg-zinc-100 hover:text-red-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-600 sm:size-10"
       >
         <Heart aria-hidden="true" className="size-[19px]" />
         {wishlistItems.length > 0 && <span className="absolute right-0 top-0 grid min-w-4 place-items-center rounded-full bg-red-600 px-1 text-[9px] font-bold leading-4 text-white">{wishlistItems.length}</span>}
@@ -96,7 +96,7 @@ export function HeaderActions() {
         aria-expanded={cartOpen}
         aria-controls="header-cart-panel"
         onClick={toggleCart}
-        className="group flex h-10 items-center gap-2 rounded-full px-2 text-zinc-900 transition-colors hover:bg-zinc-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-600 sm:px-3"
+        className="group flex h-9 items-center gap-1 rounded-full px-0.5 text-zinc-900 transition-colors hover:bg-zinc-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-600 sm:h-10 sm:gap-2 sm:px-3"
       >
         <ShoppingCart aria-hidden="true" className="hidden size-[17px] text-zinc-700 sm:block" />
         <span className="hidden text-[11px] font-semibold tabular-nums sm:inline">{cartItems.length ? `${cartItems.reduce((count, item) => count + item.quantity, 0)} items` : "Rs0.00"}</span>
