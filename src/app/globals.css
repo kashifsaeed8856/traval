@@ -14,7 +14,7 @@
   --color-ring: var(--ring);
   --font-sans: var(--font-geist-sans);
   --breakpoint-xs: 30rem;
-  --breakpoint-nav: 72rem;
+  --breakpoint-nav: 64rem;
 }
 
 * { border-color: var(--border); }

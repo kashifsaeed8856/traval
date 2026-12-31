@@ -3,7 +3,7 @@ import { Mail, Phone } from "lucide-react";
 export function TopInformationBar() {
   return (
     <div className="bg-transparent text-[#111]">
-      <div className="relative mx-auto flex min-h-10 w-full items-center justify-between gap-2 px-3 py-1.5 text-[10px] sm:grid sm:grid-cols-[1fr_auto_1fr] sm:justify-normal sm:px-6 sm:text-[11px] nav:w-[80vw] nav:px-4 after:absolute after:bottom-0 after:left-1/2 after:h-px after:w-[98%] after:-translate-x-1/2 after:bg-gradient-to-r after:from-zinc-300/80 after:via-zinc-300/80 after:to-white/90 after:content-['']">
+      <div className="relative mx-auto flex min-h-10 w-full items-center justify-between gap-2 px-3 py-1.5 text-[10px] sm:grid sm:grid-cols-[1fr_auto_1fr] sm:justify-normal sm:px-6 sm:text-[11px] nav:w-[94vw] nav:px-4 xl:w-[80vw] after:absolute after:bottom-0 after:left-1/2 after:h-px after:w-[98%] after:-translate-x-1/2 after:bg-gradient-to-r after:from-zinc-300/80 after:via-zinc-300/80 after:to-white/90 after:content-['']">
         <div className="hidden min-w-0 items-center gap-3 text-zinc-700 sm:flex lg:gap-5">
           <a href="tel:+923434422398" className="inline-flex items-center gap-1.5 whitespace-nowrap transition-colors hover:text-red-700"><Phone aria-hidden="true" className="size-3 text-red-600" />+92 3434422398</a>
           <span aria-hidden="true" className="text-zinc-500">|</span>
