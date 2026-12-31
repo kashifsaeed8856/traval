@@ -27,6 +27,8 @@ export function HeroCarousel() {
   const [direction, setDirection] = useState(1);
   const [autoplayResetKey, setAutoplayResetKey] = useState(0);
   const touchStartX = useRef<number | null>(null);
+  const mouseStartX = useRef<number | null>(null);
+  const suppressClick = useRef(false);
   const reducedMotion = useReducedMotion();
   const slide = homeHeroSlides[activeIndex];
   const palette = slideColors[slide.theme];
@@ -52,7 +54,7 @@ export function HeroCarousel() {
     <section
       aria-label="Featured Salman Sports jerseys"
       aria-roledescription="carousel"
-      className="relative isolate min-h-[calc(100svh-114px)] overflow-visible bg-white lg:h-[calc(100svh-114px)] lg:min-h-[640px]"
+      className="relative isolate min-h-[calc(100svh-114px)] select-none overflow-visible bg-white lg:h-[calc(100svh-114px)] lg:min-h-[640px]"
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
       onFocusCapture={() => setIsPaused(true)}
@@ -63,6 +65,28 @@ export function HeroCarousel() {
         const endX = event.changedTouches[0]?.clientX;
         touchStartX.current = null;
         if (startX !== null && endX !== undefined && Math.abs(endX - startX) > 48) goTo(activeIndex + (endX < startX ? 1 : -1));
+      }}
+      onPointerDown={(event) => {
+        if (event.pointerType === "mouse" && event.button === 0) mouseStartX.current = event.clientX;
+      }}
+      onPointerUp={(event) => {
+        const startX = mouseStartX.current;
+        mouseStartX.current = null;
+        if (startX === null) return;
+        const distance = event.clientX - startX;
+        if (Math.abs(distance) > 48) {
+          suppressClick.current = true;
+          goTo(activeIndex + (distance < 0 ? 1 : -1));
+          window.setTimeout(() => { suppressClick.current = false; }, 350);
+        }
+      }}
+      onPointerCancel={() => { mouseStartX.current = null; }}
+      onDragStart={(event) => { event.preventDefault(); }}
+      onClickCapture={(event) => {
+        if (!suppressClick.current) return;
+        event.preventDefault();
+        event.stopPropagation();
+        suppressClick.current = false;
       }}
     >
       <motion.div
