@@ -28,7 +28,7 @@ export function Header() {
         <TopInformationBar />
       </div>
       <header className={`sticky top-0 z-50 transition-[background-color,box-shadow] duration-300 ${isScrolled ? "bg-white shadow-[0_8px_24px_rgba(0,0,0,0.08)]" : "bg-transparent shadow-none"}`}>
-        <div className="mx-auto flex min-h-16 w-full items-center justify-between gap-1 px-3 sm:min-h-[74px] sm:gap-3 sm:px-6 nav:w-[94vw] nav:grid nav:grid-cols-[auto_1fr_auto] nav:gap-3 nav:px-5 xl:w-[80vw] xl:grid-cols-[1fr_auto_1fr] xl:gap-3 xl:px-6">
+        <div className="mx-auto flex min-h-16 w-full items-center justify-between gap-1 px-3 sm:min-h-[74px] sm:gap-3 sm:px-6 nav:w-full nav:grid nav:grid-cols-[auto_minmax(0,1fr)_auto] nav:gap-4 nav:px-5 xl:w-full xl:grid-cols-[auto_minmax(0,1fr)_auto] xl:gap-6 xl:px-7">
           <div className="flex min-w-0 items-center gap-2 nav:justify-self-start">
             <Suspense fallback={null}><MobileNavigation /></Suspense>
             <Link href="/" aria-label="Salman Sports home" className="shrink-0 rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-red-600">
@@ -38,7 +38,7 @@ export function Header() {
                 width={458}
                 height={117}
                 priority
-                className="h-auto w-[clamp(104px,34vw,154px)] sm:w-[184px] nav:w-[176px] xl:w-[190px] 2xl:w-[230px]"
+                className="h-auto w-[clamp(104px,34vw,154px)] sm:w-[184px] nav:w-[180px] xl:w-[210px] 2xl:w-[230px]"
               />
             </Link>
           </div>

@@ -12,7 +12,7 @@ export function Navigation() {
   const [openMenu, setOpenMenu] = useState<string | null>(null);
 
   return (
-    <nav aria-label="Main navigation" className="hidden h-full items-center justify-center gap-[clamp(0.8rem,1.35vw,1.45rem)] nav:flex">
+    <nav aria-label="Main navigation" className="hidden min-w-0 h-full items-center justify-center gap-[clamp(0.7rem,1.1vw,1.25rem)] nav:flex">
       {navigationItems.map((item) => {
         const active = item.href === pathname || Boolean(item.href && pathname.startsWith(`${item.href}/`)) || item.items?.some((link) => link.href === pathname);
         const expanded = openMenu === item.id;
