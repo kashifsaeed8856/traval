@@ -10,7 +10,7 @@ const geist = localFont({ src: "../../public/fonts/geist-latin-variable.woff2", 
 export const metadata: Metadata = {
   metadataBase: new URL(canonicalSiteUrl),
   title: { default: "Salman Sports | Cricket, Football & Sportswear", template: "%s | Salman Sports" },
-  description: "Shop cricket equipment, football and cricket jerseys, sportswear, and custom team kits at Salman Sports. Browse product images, current prices, and available options.",
+  description: "Shop cricket equipment, football and cricket jerseys, teamwear, and custom kits in Pakistan. Explore products, prices, and options at Salman Sports.",
   applicationName: "Salman Sports",
   publisher: "Salman Sports",
   authors: [{ name: "Salman Sports", url: "https://salmansports.com" }],
@@ -21,13 +21,13 @@ export const metadata: Metadata = {
     type: "website",
     siteName: "Salman Sports",
     title: "Salman Sports | Cricket, Football & Sportswear",
-    description: "Shop cricket equipment, football and cricket jerseys, sportswear, and custom team kits at Salman Sports.",
+    description: "Shop cricket equipment, football and cricket jerseys, teamwear, and custom kits in Pakistan. Explore products, prices, and options at Salman Sports.",
     url: "/",
   },
   twitter: {
     card: "summary",
     title: "Salman Sports | Cricket, Football & Sportswear",
-    description: "Shop cricket equipment, football and cricket jerseys, sportswear, and custom team kits at Salman Sports.",
+    description: "Shop cricket equipment, football and cricket jerseys, teamwear, and custom kits in Pakistan. Explore products, prices, and options at Salman Sports.",
   },
 };
 export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: "#ffffff" };

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Basketball Jerseys",
+  title: { absolute: "Basketball Jerseys & Teamwear in Pakistan | Salman Sports" },
   description: "Shop basketball jerseys at Salman Sports. Browse current prices, team designs, product images, and available size options.",
   alternates: { canonical: "/product-category/basketball" },
 };

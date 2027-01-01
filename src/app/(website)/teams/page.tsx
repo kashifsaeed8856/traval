@@ -1,13 +1,13 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Custom Team Kits",
+  title: { absolute: "Custom Team Kits & Sportswear in Pakistan | Salman Sports" },
   description: "Explore custom sports kits and teamwear for clubs, schools, and organizations. Contact Salman Sports to discuss your team design.",
   alternates: { canonical: "/teams" },
   openGraph: {
     type: "website",
     siteName: "Salman Sports",
-    title: "Custom Team Kits | Salman Sports",
+    title: "Custom Team Kits & Sportswear in Pakistan | Salman Sports",
     description: "Explore custom sports kits and teamwear for clubs, schools, and organizations.",
     url: "/teams",
   },

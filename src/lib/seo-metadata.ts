@@ -4,6 +4,14 @@ import { formatHomePrice } from "@/lib/home-products";
 
 const siteName = "Salman Sports";
 
+function categorySeoTitle(title: string) {
+  const label = title.replace(/\s+/g, " ").trim();
+
+  if (label.length <= 11) return `Shop ${label} | Sports Gear in Pakistan | ${siteName}`;
+  if (label.length <= 20) return `${label} | Sports Gear Pakistan | ${siteName}`;
+  return `${label} | Gear Pakistan | ${siteName}`;
+}
+
 function trimDescription(value: string) {
   const normalized = value.replace(/\s+/g, " ").trim();
   return normalized.length > 160 ? `${normalized.slice(0, 157).trimEnd()}...` : normalized;
@@ -12,10 +20,10 @@ function trimDescription(value: string) {
 export function categoryMetadata(title: string, canonicalPath: string, productCount: number): Metadata {
   const countText = productCount === 1 ? "1 product" : `${productCount} products`;
   const description = trimDescription(`Shop ${title} at ${siteName}. Browse ${countText} with current prices, product images, and available options.`);
-  const socialTitle = `${title} | ${siteName}`;
+  const socialTitle = categorySeoTitle(title);
 
   return {
-    title,
+    title: { absolute: socialTitle },
     description,
     publisher: siteName,
     keywords: [title, `${title} Pakistan`, "sports products", "Salman Sports"],

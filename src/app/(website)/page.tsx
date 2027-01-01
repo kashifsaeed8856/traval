@@ -8,12 +8,12 @@ import { CustomerTestimonials } from "@/components/home/CustomerTestimonials";
 
 export const metadata: Metadata = {
   title: { absolute: "Salman Sports | Cricket Gear, Football Jerseys & Sportswear" },
-  description: "Shop cricket equipment, football and cricket jerseys, teamwear, and custom kits at Salman Sports. Browse product images, current prices, and available options.",
+  description: "Shop cricket equipment, football and cricket jerseys, teamwear, and custom kits in Pakistan. Explore products, prices, and options at Salman Sports.",
   openGraph: {
     type: "website",
     siteName: "Salman Sports",
     title: "Salman Sports | Cricket Gear, Football Jerseys & Sportswear",
-    description: "Shop cricket equipment, football and cricket jerseys, teamwear, and custom kits at Salman Sports.",
+    description: "Shop cricket equipment, football and cricket jerseys, teamwear, and custom kits in Pakistan. Explore products, prices, and options at Salman Sports.",
     url: "/",
   },
 };
