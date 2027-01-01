@@ -1,35 +1,29 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { useRouter } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
-import { Heart, Scale, Search, ShoppingBag, ShoppingCart, X } from "lucide-react";
+import { Search, ShoppingBag, ShoppingCart, X } from "lucide-react";
 import { searchableNavigationLinks } from "@/lib/site-navigation";
-import { useWishlistStore } from "@/store/wishlist-store";
 import { useCartStore } from "@/store/cart-store";
 import { homeProducts } from "@/lib/home-products";
-import { useCompareStore } from "@/store/compare-store";
 import { formatPKR } from "@/lib/price-format";
 
 export function HeaderActions() {
-  const router = useRouter();
   const [searchOpen, setSearchOpen] = useState(false);
-  const [wishlistOpen, setWishlistOpen] = useState(false);
   const [cartOpen, setCartOpen] = useState(false);
   const [query, setQuery] = useState("");
   const inputRef = useRef<HTMLInputElement>(null);
-  const wishlistItems = useWishlistStore((state) => state.items);
-  const removeFromWishlist = useWishlistStore((state) => state.remove);
   const cartItems = useCartStore((state) => state.items);
-  const compareCount = useCompareStore((state) => state.items.length);
   const removeFromCart = useCartStore((state) => state.remove);
   const setCartQuantity = useCartStore((state) => state.setQuantity);
+  const cartCount = cartItems.reduce((count, item) => count + item.quantity, 0);
+  const cartTotal = cartItems.every((item) => item.price !== undefined)
+    ? `Rs${cartItems.reduce((total, item) => total + (item.price ?? 0) * item.quantity, 0).toLocaleString("en-PK", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`
+    : "Price on request";
 
   useEffect(() => {
-    void useWishlistStore.persist.rehydrate();
     void useCartStore.persist.rehydrate();
-    void useCompareStore.persist.rehydrate();
   }, []);
 
   useEffect(() => {
@@ -37,17 +31,16 @@ export function HeaderActions() {
   }, [searchOpen]);
 
   useEffect(() => {
-    if (!searchOpen && !wishlistOpen && !cartOpen) return;
+    if (!searchOpen && !cartOpen) return;
     function handleKeyDown(event: KeyboardEvent) {
       if (event.key === "Escape") {
         setSearchOpen(false);
-        setWishlistOpen(false);
         setCartOpen(false);
       }
     }
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [searchOpen, wishlistOpen, cartOpen]);
+  }, [searchOpen, cartOpen]);
 
   const normalizedQuery = query.trim().toLocaleLowerCase();
   const results = normalizedQuery
@@ -59,34 +52,16 @@ export function HeaderActions() {
 
   function toggleSearch() {
     setCartOpen(false);
-    setWishlistOpen(false);
     setSearchOpen((value) => !value);
-  }
-
-  function toggleWishlist() {
-    setSearchOpen(false);
-    setCartOpen(false);
-    setWishlistOpen((value) => !value);
   }
 
   function toggleCart() {
     setSearchOpen(false);
-    setWishlistOpen(false);
     setCartOpen((value) => !value);
   }
 
   return (
-    <div className="relative flex items-center justify-end gap-0 sm:gap-2 xl:justify-self-end">
-      <button
-        type="button"
-        aria-label={`Compare products, ${compareCount} selected`}
-        onClick={() => { setSearchOpen(false); setWishlistOpen(false); setCartOpen(false); router.push("/compare"); }}
-        className="relative grid size-9 place-items-center rounded-full text-zinc-800 transition-colors hover:bg-zinc-100 hover:text-red-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-600 sm:size-10"
-      >
-        <Scale aria-hidden="true" className="size-[19px]" />
-        {compareCount > 0 && <span className="absolute right-0 top-0 grid min-w-4 place-items-center rounded-full bg-red-600 px-1 text-[9px] font-bold leading-4 text-white">{compareCount}</span>}
-      </button>
-
+    <div className="relative flex shrink-0 items-center justify-end gap-1 sm:gap-3 xl:justify-self-end">
       <button
         type="button"
         aria-label={searchOpen ? "Close search" : "Open search"}
@@ -98,31 +73,21 @@ export function HeaderActions() {
         {searchOpen ? <X aria-hidden="true" className="size-[19px]" /> : <Search aria-hidden="true" className="size-[19px]" />}
       </button>
 
-      <button
-        type="button"
-        aria-label={`Wishlist, ${wishlistItems.length} saved items`}
-        aria-expanded={wishlistOpen}
-        aria-controls="header-wishlist-panel"
-        onClick={toggleWishlist}
-        className="relative grid size-9 place-items-center rounded-full text-zinc-800 transition-colors hover:bg-zinc-100 hover:text-red-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-600 sm:size-10"
-      >
-        <Heart aria-hidden="true" className="size-[19px]" />
-        {wishlistItems.length > 0 && <span className="absolute right-0 top-0 grid min-w-4 place-items-center rounded-full bg-red-600 px-1 text-[9px] font-bold leading-4 text-white">{wishlistItems.length}</span>}
-      </button>
+      <span aria-label={`Cart subtotal ${cartTotal}`} className="inline-flex h-9 items-center gap-1.5 whitespace-nowrap px-1 text-[12px] font-bold tabular-nums text-zinc-950 sm:text-sm">
+        <ShoppingCart aria-hidden="true" className="size-[18px] shrink-0" />
+        {cartTotal}
+      </span>
 
       <button
         type="button"
-        aria-label={`Open shopping bag, ${cartItems.reduce((count, item) => count + item.quantity, 0)} items`}
+        aria-label={`Open shopping bag, ${cartCount} items`}
         aria-expanded={cartOpen}
         aria-controls="header-cart-panel"
         onClick={toggleCart}
-        className="group flex h-9 items-center gap-1 rounded-full px-0.5 text-zinc-900 transition-colors hover:bg-zinc-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-600 sm:h-10 sm:gap-2 sm:px-3"
+        className="relative grid size-9 place-items-center rounded-full text-zinc-900 transition-colors hover:bg-zinc-100 hover:text-red-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-600 sm:size-10"
       >
-        <ShoppingCart aria-hidden="true" className="hidden size-[17px] text-zinc-700 sm:block" />
-        <span className="hidden text-[11px] font-semibold tabular-nums sm:inline">{cartItems.length ? `${cartItems.reduce((count, item) => count + item.quantity, 0)} items` : "Cart"}</span>
-        <span className="relative grid size-8 place-items-center rounded-full transition-colors group-hover:text-red-600">
-          <ShoppingBag aria-hidden="true" className="size-[19px]" />
-        </span>
+        <ShoppingBag aria-hidden="true" className="size-[19px]" />
+        {cartCount > 0 && <span className="absolute -right-0.5 -top-0.5 grid min-w-4 place-items-center rounded-full bg-red-600 px-1 text-[9px] font-bold leading-4 text-white">{cartCount}</span>}
       </button>
 
       {searchOpen && (
@@ -155,33 +120,6 @@ export function HeaderActions() {
             ))}
             {results.length === 0 && productResults.length === 0 && <p className="rounded-lg bg-zinc-50 px-3 py-3 text-sm text-zinc-500">No matching products or sections. Try a sport or team name.</p>}
           </div>
-        </section>
-      )}
-
-      {wishlistOpen && (
-        <section id="header-wishlist-panel" role="dialog" aria-label="Wishlist" className="absolute right-0 top-[calc(100%+18px)] z-50 w-[min(92vw,370px)] rounded-2xl border border-zinc-200 bg-white p-4 shadow-[0_20px_60px_rgba(0,0,0,0.16)] sm:p-5">
-          <div className="mb-3 flex items-center justify-between border-b border-zinc-100 pb-3">
-            <div className="flex items-center gap-2"><Heart aria-hidden="true" className="size-4 text-red-600" /><h2 className="text-xs font-bold uppercase tracking-[0.13em]">Your wishlist</h2><span className="text-xs text-zinc-400">({wishlistItems.length})</span></div>
-            <button type="button" onClick={() => setWishlistOpen(false)} aria-label="Close wishlist" className="grid size-8 place-items-center rounded-full text-zinc-500 hover:bg-zinc-100"><X aria-hidden="true" className="size-4" /></button>
-          </div>
-          {wishlistItems.length === 0 ? (
-            <div className="py-7 text-center">
-              <Heart aria-hidden="true" className="mx-auto size-7 text-zinc-300" />
-              <p className="mt-3 text-sm font-semibold text-zinc-900">Your wishlist is empty.</p>
-              <p className="mt-1 text-xs leading-5 text-zinc-500">Tap the heart on a featured jersey to save it here.</p>
-            </div>
-          ) : (
-            <ul className="grid gap-2">
-              {wishlistItems.map((item) => (
-                <li key={item.id} className="flex items-center gap-3 rounded-xl border border-zinc-100 p-2">
-                  <Image src={item.image} alt="" width={48} height={58} className="h-[58px] w-12 object-contain" />
-                  <Link href={item.href} onClick={() => setWishlistOpen(false)} className="min-w-0 flex-1 text-xs font-semibold leading-5 text-zinc-800 hover:text-red-600">{item.title}</Link>
-                  <button type="button" onClick={() => removeFromWishlist(item.id)} aria-label={`Remove ${item.title} from wishlist`} className="grid size-8 shrink-0 place-items-center rounded-full text-zinc-400 hover:bg-red-50 hover:text-red-600"><X aria-hidden="true" className="size-4" /></button>
-                </li>
-              ))}
-            </ul>
-          )}
-          <Link href="/sportswear" onClick={() => setWishlistOpen(false)} className="mt-3 flex min-h-11 items-center justify-center bg-zinc-950 px-4 text-xs font-bold uppercase tracking-[0.1em] text-white transition-colors hover:bg-red-600">Explore sportswear</Link>
         </section>
       )}
 
