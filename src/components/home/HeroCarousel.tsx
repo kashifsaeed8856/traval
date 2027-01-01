@@ -30,6 +30,15 @@ const rightPositions = [
   "right-[22%] top-[12%] z-10 rotate-[8deg]",
 ];
 
+const mobileCardRotations = [
+  "rotate-[-7deg]",
+  "rotate-[3deg]",
+  "rotate-[-4deg]",
+  "rotate-[6deg]",
+  "rotate-[-3deg]",
+  "rotate-[4deg]",
+];
+
 const trustItems = [
   "Premium fan quality",
   "Custom name & number",
@@ -138,9 +147,9 @@ export function HeroCarousel() {
           <HeroCopy reducedMotion={reducedMotion} part="intro" />
         </div>
 
-        <div aria-label="Featured jerseys. Swipe to view all six." className="mx-[-12px] mt-5 flex snap-x snap-mandatory gap-2 overflow-x-auto overscroll-x-contain px-3 pb-4 sm:mx-auto sm:mt-6 sm:max-w-[720px] sm:px-0 lg:hidden" role="group" style={{ scrollbarWidth: "none" }} tabIndex={0}>
+        <div aria-label="Featured jerseys. Swipe to view all six." className="mx-auto mt-5 flex w-[80vw] max-w-[600px] snap-x snap-mandatory gap-0 overflow-x-auto overscroll-x-contain pb-4 sm:mt-6 lg:hidden" role="group" style={{ scrollbarWidth: "none" }} tabIndex={0}>
           {compactJerseys.map((image, index) => (
-            <JerseyCard key={image.src} image={image} index={index} position="relative aspect-[0.84] shrink-0 snap-center" reducedMotion={reducedMotion} style={{ flex: "0 0 calc((100% - 24px) / 4)" }} />
+            <JerseyCard key={image.src} image={image} index={index} position={`relative aspect-[0.84] shrink-0 snap-start ${index === 0 ? "" : "-ml-1"} ${mobileCardRotations[index]}`} reducedMotion={reducedMotion} style={{ flex: "0 0 calc((100% + 12px) / 4)" }} />
           ))}
         </div>
 
