@@ -52,9 +52,11 @@ export function ProductPurchaseActions({ product }: { product: HomeProduct }) {
 
   return (
     <div className="mt-7">
-      <div className="mb-6 w-fit max-w-full border border-zinc-200 bg-white px-3 py-2.5 shadow-[0_5px_20px_rgba(0,0,0,0.06)]">
+      <div className="mb-5 w-fit max-w-full border border-zinc-200 bg-white px-3 py-2 shadow-[0_5px_20px_rgba(0,0,0,0.06)]">
         <a href="https://wa.link/nx3dft" target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 text-xs font-medium text-zinc-700 transition-colors hover:text-red-600"><MessageCircle aria-hidden="true" className="size-4 text-green-600" />For International &amp; Customized Orders</a>
-        <Image src="/images/downloadsss.png" alt="Delivering in Pakistan, United Kingdom, Australia, Canada, South Africa, United States, United Arab Emirates, and Saudi Arabia. For other countries, contact us by email or WhatsApp." width={600} height={160} className="mt-2 h-auto w-[min(100%,600px)]" />
+        <div className="mt-0.5 overflow-hidden">
+          <Image src="/images/downloadsss.png" alt="Delivering in Pakistan, United Kingdom, Australia, Canada, South Africa, United States, United Arab Emirates, and Saudi Arabia. For other countries, contact us by email or WhatsApp." width={600} height={160} className="-my-[5.83%] block h-auto w-[min(100%,600px)]" />
+        </div>
       </div>
       {optionAttributes.length > 0 ? <div className="grid gap-5">{optionAttributes.map(({ name, options }) => (
         <fieldset key={name}>
