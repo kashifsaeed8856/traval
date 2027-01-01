@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import type { CSSProperties } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { Check, Globe2, PackageCheck, RotateCcw, ShoppingBag, Shirt } from "lucide-react";
 
@@ -42,12 +43,13 @@ const serviceItems = [
   { icon: RotateCcw, title: "Faulty item returns", detail: "Report within 28 days" },
 ];
 
-function JerseyCard({ image, index, position, reducedMotion, badge }: {
+function JerseyCard({ image, index, position, reducedMotion, badge, style }: {
   image: { src: string; alt: string };
   index: number;
   position?: string;
   reducedMotion: boolean;
   badge?: string;
+  style?: CSSProperties;
 }) {
   return (
     <motion.div
@@ -59,6 +61,7 @@ function JerseyCard({ image, index, position, reducedMotion, badge }: {
       }}
       whileHover={reducedMotion ? undefined : { scale: 1.045, zIndex: 40, transition: { duration: 0.22 } }}
       className={`group pointer-events-auto overflow-visible ${position ?? ""}`}
+      style={style}
     >
       <div className="absolute inset-0 overflow-hidden rounded-[18px] border border-white/85 bg-white shadow-[0_20px_48px_rgba(0,0,0,0.42),0_0_22px_rgba(239,51,64,0.08)]">
         <Image src={image.src} alt={image.alt} fill sizes="(max-width: 767px) 28vw, (max-width: 1279px) 18vw, 12vw" className="scale-[1.2] object-contain p-2 transition-transform duration-500 group-hover:scale-[1.24] sm:p-3" />
@@ -137,7 +140,7 @@ export function HeroCarousel() {
 
         <div aria-label="Featured jerseys. Swipe to view all six." className="mx-[-12px] mt-5 flex snap-x snap-mandatory gap-2 overflow-x-auto overscroll-x-contain px-3 pb-4 sm:mx-auto sm:mt-6 sm:max-w-[720px] sm:px-0 lg:hidden" role="group" style={{ scrollbarWidth: "none" }} tabIndex={0}>
           {compactJerseys.map((image, index) => (
-            <JerseyCard key={image.src} image={image} index={index} position="relative aspect-[0.84] w-[calc((100vw-48px)/4)] shrink-0 snap-center sm:w-[calc((100vw-24px)/4)] sm:max-w-[174px]" reducedMotion={reducedMotion} />
+            <JerseyCard key={image.src} image={image} index={index} position="relative aspect-[0.84] shrink-0 snap-center" reducedMotion={reducedMotion} style={{ flex: "0 0 calc((100% - 24px) / 4)" }} />
           ))}
         </div>
 
