@@ -52,6 +52,10 @@ export function ProductPurchaseActions({ product }: { product: HomeProduct }) {
 
   return (
     <div className="mt-7">
+      <div className="mb-6 w-fit max-w-full border border-zinc-200 bg-white px-3 py-2.5 shadow-[0_5px_20px_rgba(0,0,0,0.06)]">
+        <a href="https://wa.link/nx3dft" target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 text-xs font-medium text-zinc-700 transition-colors hover:text-red-600"><MessageCircle aria-hidden="true" className="size-4 text-green-600" />For International &amp; Customized Orders</a>
+        <Image src="/images/downloadsss.png" alt="Delivering in Pakistan, United Kingdom, Australia, Canada, South Africa, United States, United Arab Emirates, and Saudi Arabia. For other countries, contact us by email or WhatsApp." width={600} height={160} className="mt-2 h-auto w-[min(100%,600px)]" />
+      </div>
       {optionAttributes.length > 0 ? <div className="grid gap-5">{optionAttributes.map(({ name, options }) => (
         <fieldset key={name}>
           <legend className="mb-3 text-xs font-bold uppercase tracking-wider text-zinc-900">{name} <span className="font-normal normal-case tracking-normal text-zinc-500">{selection[name] || "Choose an option"}</span></legend>
@@ -64,10 +68,6 @@ export function ProductPurchaseActions({ product }: { product: HomeProduct }) {
           })}</select>}
         </fieldset>
       ))}</div> : product.requiresSelection ? <p className="mb-4 max-w-lg text-sm leading-6 text-zinc-600">Source options need review. Contact the store to confirm the required selections before ordering.</p> : null}
-      <div className="mt-5 w-fit max-w-full border border-zinc-200 bg-white px-3 py-2.5 shadow-[0_5px_20px_rgba(0,0,0,0.06)]">
-        <a href="https://wa.link/nx3dft" target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 text-xs font-medium text-zinc-700 transition-colors hover:text-red-600"><MessageCircle aria-hidden="true" className="size-4 text-green-600" />For International &amp; Customized Orders</a>
-        <Image src="/images/downloadsss.png" alt="Delivering in Pakistan, United Kingdom, Australia, Canada, South Africa, United States, United Arab Emirates, and Saudi Arabia. For other countries, contact us by email or WhatsApp." width={600} height={160} className="mt-2 h-auto w-[min(100%,600px)]" />
-      </div>
       {optionAttributes.length > 0 && Object.keys(selection).length > 0 && <button type="button" onClick={() => setSelection({})} className="mt-3 text-xs font-semibold text-zinc-500 underline underline-offset-4 hover:text-red-600">Clear selections</button>}
       <div className="mt-6 flex flex-wrap items-end gap-3">
         <label className="grid gap-2 text-xs font-semibold text-zinc-700">Quantity

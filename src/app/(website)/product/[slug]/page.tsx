@@ -69,9 +69,9 @@ async function ProductDetails({ params }: PageProps) {
           <nav aria-label="Breadcrumb" className="text-xs text-zinc-500"><Link href="/" className="hover:text-red-600">Home</Link><span aria-hidden="true"> / </span><Link href={product.categoryHref} className="hover:text-red-600">{product.category}</Link><span aria-hidden="true"> / </span><span aria-current="page" className="text-zinc-900">{product.name}</span></nav>
           <h1 className="mt-7 text-3xl font-semibold leading-tight tracking-[-0.02em] text-zinc-950 sm:text-4xl">{product.name}</h1>
           <Price product={product} className="mt-4 block text-lg font-semibold text-red-600" />
+          <ProductPurchaseActions product={product} />
           {product.shortDescription && <p className="mt-4 max-w-xl text-sm leading-6 text-zinc-600">{product.shortDescription}</p>}
           {product.description && <div className="mt-3 max-w-xl whitespace-pre-line text-sm leading-6 text-zinc-600">{product.description}</div>}
-          <ProductPurchaseActions product={product} />
           <dl className="mt-6 flex flex-wrap gap-x-6 gap-y-2 border-t border-zinc-200 pt-4 text-xs text-zinc-500">
             {product.sku && <div><dt className="inline">SKU: </dt><dd className="inline font-semibold text-zinc-800">{product.sku}</dd></div>}
             <div><dt className="inline">Category: </dt><dd className="inline font-semibold text-zinc-800"><Link href={product.categoryHref} className="hover:text-red-600">{product.category}</Link></dd></div>
