@@ -137,7 +137,7 @@ export function HeroCarousel() {
 
         <div aria-label="Featured jerseys. Swipe to view all six." className="mx-[-12px] mt-5 flex snap-x snap-mandatory gap-2 overflow-x-auto overscroll-x-contain px-3 pb-4 sm:mx-auto sm:mt-6 sm:max-w-[720px] sm:px-0 lg:hidden" role="group" style={{ scrollbarWidth: "none" }} tabIndex={0}>
           {compactJerseys.map((image, index) => (
-            <JerseyCard key={image.src} image={image} index={index} position="relative aspect-[0.84] w-[calc((100vw-48px)/4)] shrink-0 snap-center" reducedMotion={reducedMotion} />
+            <JerseyCard key={image.src} image={image} index={index} position="relative aspect-[0.84] w-[calc((100vw-48px)/4)] shrink-0 snap-center sm:w-[calc((100vw-24px)/4)] sm:max-w-[174px]" reducedMotion={reducedMotion} />
           ))}
         </div>
 
