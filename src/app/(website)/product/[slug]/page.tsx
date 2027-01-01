@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
+import { Send } from "lucide-react";
 import { ProductCard } from "@/components/products/ProductCard";
 import { ProductPurchaseActions } from "@/components/products/ProductPurchaseActions";
 import { Price } from "@/components/products/Price";
@@ -72,10 +73,18 @@ async function ProductDetails({ params }: PageProps) {
           <ProductPurchaseActions product={product} />
           {product.shortDescription && <p className="mt-4 max-w-xl text-sm leading-6 text-zinc-600">{product.shortDescription}</p>}
           {product.description && <div className="mt-3 max-w-xl whitespace-pre-line text-sm leading-6 text-zinc-600">{product.description}</div>}
-          <dl className="mt-6 flex flex-wrap gap-x-6 gap-y-2 border-t border-zinc-200 pt-4 text-xs text-zinc-500">
-            {product.sku && <div><dt className="inline">SKU: </dt><dd className="inline font-semibold text-zinc-800">{product.sku}</dd></div>}
-            <div><dt className="inline">Category: </dt><dd className="inline font-semibold text-zinc-800"><Link href={product.categoryHref} className="hover:text-red-600">{product.category}</Link></dd></div>
+          <dl className="mt-6 grid gap-4 border-t border-zinc-300 pt-4 text-sm">
+            {product.sku && <div><dt className="inline font-medium text-zinc-950">SKU: </dt><dd className="inline text-zinc-400">{product.sku}</dd></div>}
+            <div><dt className="inline font-medium text-zinc-950">Category: </dt><dd className="inline text-zinc-400"><Link href={product.categoryHref} className="hover:text-red-600">{product.category}</Link></dd></div>
           </dl>
+          <div className="mt-8 flex flex-wrap items-center gap-2 text-sm">
+            <span className="mr-1 font-semibold text-zinc-950">Share:</span>
+            <a aria-label="Share on Facebook" title="Share on Facebook" href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(`https://salmansports.com/product/${product.slug}/`)}`} target="_blank" rel="noreferrer" className="grid size-8 place-items-center rounded-full border border-zinc-200 bg-white text-base font-bold text-zinc-800 shadow-sm transition-all hover:-translate-y-0.5 hover:border-red-600 hover:bg-red-600 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-600">f</a>
+            <a aria-label="Share on X" title="Share on X" href={`https://twitter.com/intent/tweet?url=${encodeURIComponent(`https://salmansports.com/product/${product.slug}/`)}&text=${encodeURIComponent(product.name)}`} target="_blank" rel="noreferrer" className="grid size-8 place-items-center rounded-full border border-zinc-200 bg-white text-sm font-semibold text-zinc-800 shadow-sm transition-all hover:-translate-y-0.5 hover:border-red-600 hover:bg-red-600 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-600">X</a>
+            <a aria-label="Share on Pinterest" title="Share on Pinterest" href={`https://www.pinterest.com/pin/create/button/?url=${encodeURIComponent(`https://salmansports.com/product/${product.slug}/`)}&description=${encodeURIComponent(product.name)}`} target="_blank" rel="noreferrer" className="grid size-8 place-items-center rounded-full border border-zinc-200 bg-white text-base font-bold text-zinc-800 shadow-sm transition-all hover:-translate-y-0.5 hover:border-red-600 hover:bg-red-600 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-600">P</a>
+            <a aria-label="Share on LinkedIn" title="Share on LinkedIn" href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(`https://salmansports.com/product/${product.slug}/`)}`} target="_blank" rel="noreferrer" className="grid size-8 place-items-center rounded-full border border-zinc-200 bg-white text-[11px] font-bold text-zinc-800 shadow-sm transition-all hover:-translate-y-0.5 hover:border-red-600 hover:bg-red-600 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-600">in</a>
+            <a aria-label="Share on Telegram" title="Share on Telegram" href={`https://t.me/share/url?url=${encodeURIComponent(`https://salmansports.com/product/${product.slug}/`)}&text=${encodeURIComponent(product.name)}`} target="_blank" rel="noreferrer" className="grid size-8 place-items-center rounded-full border border-zinc-200 bg-white text-zinc-800 shadow-sm transition-all hover:-translate-y-0.5 hover:border-red-600 hover:bg-red-600 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-600"><Send aria-hidden="true" className="size-4" /></a>
+          </div>
         </div>
       </section>
       <ProductInformationTabs productName={product.name} category={product.category} categoryHref={product.categoryHref} attributes={product.attributes} sizes={product.sizes} description={product.description || product.shortDescription} descriptionDetails={acMilanDescription} />

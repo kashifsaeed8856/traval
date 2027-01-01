@@ -38,8 +38,7 @@ export const homeHeroSlides: HomeHeroSlide[] = [
   },
   {
     id: "manchester-united-third-kit-2025-26",
-    headingLines: ["MANCHESTER", "UNITED", "THIRD KIT"],
-    accentLine: 1,
+    headingLines: ["MANCHESTER", "UNITED", "THIRD KIT 2025-26"],
     accentSize: "compact",
     year: "2025-26",
     product: "Manchester United Third Jersey 2025–26",

@@ -147,7 +147,7 @@ export function HeaderActions() {
             </ul>
           )}
           <div className="flex items-center justify-between border-t border-zinc-100 pt-4 text-sm"><span className="text-zinc-500">Subtotal</span><span className="font-semibold">{cartItems.length > 0 && cartItems.every((item) => item.price !== undefined) ? formatPKR(cartItems.reduce((total, item) => total + (item.price ?? 0) * item.quantity, 0)) : "Price on request"}</span></div>
-          {cartItems.length > 0 && <a href="https://wa.link/nx3dft" target="_blank" rel="noreferrer" className="mt-4 flex min-h-11 items-center justify-center rounded-full bg-zinc-950 px-4 text-xs font-bold uppercase tracking-[0.1em] text-white transition-colors hover:bg-red-600">Request order details</a>}
+          {cartItems.length > 0 && <div className="mt-4 grid grid-cols-2 gap-2"><Link href="/cart" onClick={() => setCartOpen(false)} className="flex min-h-11 items-center justify-center rounded-full border border-zinc-300 px-3 text-xs font-bold uppercase tracking-wide text-zinc-800 transition-colors hover:border-red-600 hover:text-red-600">View cart</Link><Link href="/checkout" onClick={() => setCartOpen(false)} className="flex min-h-11 items-center justify-center rounded-full bg-red-600 px-3 text-xs font-bold uppercase tracking-wide text-white transition-colors hover:bg-red-700">Checkout</Link></div>}
           {cartItems.length === 0 && <Link href="/sportswear" onClick={() => setCartOpen(false)} className="mt-4 flex min-h-11 items-center justify-center rounded-full bg-zinc-950 px-4 text-xs font-bold uppercase tracking-[0.1em] text-white transition-colors hover:bg-red-600">Explore sportswear</Link>}
         </section>
       )}

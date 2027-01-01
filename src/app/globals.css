@@ -21,6 +21,16 @@ html, body { margin: 0; padding: 0; }
 * { border-color: var(--border); }
 body { background: var(--background); color: var(--foreground); font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif; }
 
+@keyframes hot-product-tab-enter {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.hot-product-tab-card { animation: hot-product-tab-enter 280ms ease-out both; }
+@media (prefers-reduced-motion: reduce) {
+  .hot-product-tab-card { animation: none; }
+}
+
 .catalog-price-range { position: absolute; inset: 0; width: 100%; height: 24px; margin: 0; appearance: none; background: transparent; pointer-events: none; }
 .catalog-price-range::-webkit-slider-runnable-track { height: 4px; background: transparent; }
 .catalog-price-range::-webkit-slider-thumb { width: 19px; height: 19px; margin-top: -7.5px; appearance: none; border: 2px solid #ff642d; border-radius: 9999px; background: #fff; cursor: grab; pointer-events: auto; }

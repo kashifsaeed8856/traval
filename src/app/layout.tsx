@@ -2,6 +2,7 @@ import localFont from "next/font/local";
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import { Providers } from "@/app/providers";
+import { InitialLoadingOverlay } from "@/components/layout/InitialLoadingOverlay";
 import { canonicalSiteUrl, isIndexableDeployment } from "@/lib/site-seo";
 import "./globals.css";
 
@@ -33,5 +34,5 @@ export const metadata: Metadata = {
 export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: "#ffffff" };
 
 export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
-  return <html lang="en-PK" suppressHydrationWarning><body suppressHydrationWarning className={`${geist.variable} min-h-screen antialiased`}><Providers>{children}</Providers></body></html>;
+  return <html lang="en-PK" suppressHydrationWarning><body suppressHydrationWarning className={`${geist.variable} min-h-screen antialiased`}><InitialLoadingOverlay /><Providers>{children}</Providers></body></html>;
 }

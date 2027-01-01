@@ -1,9 +1,10 @@
 "use client";
 
-import { MessageCircle, ShoppingBag } from "lucide-react";
+import { MessageCircle, Ruler } from "lucide-react";
 import Image from "next/image";
 import { useMemo, useState } from "react";
 import { useCartStore } from "@/store/cart-store";
+import { ProductActionButton } from "@/components/products/ProductActionButton";
 import type { HomeProduct } from "@/lib/home-products";
 
 export function ProductPurchaseActions({ product }: { product: HomeProduct }) {
@@ -71,12 +72,16 @@ export function ProductPurchaseActions({ product }: { product: HomeProduct }) {
         </fieldset>
       ))}</div> : product.requiresSelection ? <p className="mb-4 max-w-lg text-sm leading-6 text-zinc-600">Source options need review. Contact the store to confirm the required selections before ordering.</p> : null}
       {optionAttributes.length > 0 && Object.keys(selection).length > 0 && <button type="button" onClick={() => setSelection({})} className="mt-3 text-xs font-semibold text-zinc-500 underline underline-offset-4 hover:text-red-600">Clear selections</button>}
-      <div className="mt-6 flex flex-wrap items-end gap-3">
-        <label className="grid gap-2 text-xs font-semibold text-zinc-700">Quantity
-          <input type="number" min={1} max={20} value={quantity} onChange={(event) => setQuantity(Math.max(1, Math.min(20, Number(event.target.value) || 1)))} className="h-12 w-20 border border-zinc-300 px-3 text-sm text-zinc-900" />
-        </label>
-        <button type="button" disabled={!canAdd} onClick={addSelected} className="inline-flex min-h-12 items-center gap-2 rounded-sm bg-red-600 px-5 text-[10px] font-bold uppercase tracking-[0.12em] text-white transition duration-200 hover:-translate-y-0.5 hover:bg-red-700 disabled:cursor-not-allowed disabled:bg-zinc-300"><ShoppingBag aria-hidden="true" className="size-4" /> Add to Cart</button>
-        {optionAttributes.length > 0 && <button type="button" onClick={() => setSizeGuideOpen(true)} className="inline-flex min-h-12 items-center border border-zinc-300 px-5 text-xs font-semibold text-zinc-900 transition-colors hover:border-zinc-900">Size Guide</button>}
+      <div className="mt-6 border-t border-zinc-300 pt-6">
+        <div className="flex flex-wrap items-center gap-6">
+          <div role="group" aria-label="Quantity" className="inline-flex h-10 items-center overflow-hidden rounded-full border border-zinc-300 text-zinc-700">
+            <button type="button" aria-label="Decrease quantity" disabled={quantity <= 1} onClick={() => setQuantity((current) => Math.max(1, current - 1))} className="grid h-full w-8 place-items-center text-xl leading-none transition-colors hover:bg-red-600 hover:text-white focus-visible:bg-red-600 focus-visible:text-white disabled:text-zinc-400">−</button>
+            <input aria-label="Quantity" type="number" min={1} max={20} value={quantity} onChange={(event) => setQuantity(Math.max(1, Math.min(20, Number(event.target.value) || 1)))} className="h-full w-10 appearance-none border-x border-zinc-300 bg-transparent text-center text-sm outline-none transition-colors hover:border-red-600 hover:bg-red-600 hover:text-white focus:border-red-600 focus:bg-red-600 focus:text-white [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none" />
+            <button type="button" aria-label="Increase quantity" disabled={quantity >= 20} onClick={() => setQuantity((current) => Math.min(20, current + 1))} className="grid h-full w-8 place-items-center text-xl leading-none transition-colors hover:bg-red-600 hover:text-white focus-visible:bg-red-600 focus-visible:text-white disabled:text-zinc-400">+</button>
+          </div>
+          <ProductActionButton label="Add to Cart" disabled={!canAdd} onClick={addSelected} className="inline-flex min-h-12 items-center justify-center rounded-full bg-red-600 px-8 text-sm font-bold uppercase text-white transition-colors hover:bg-red-700 disabled:cursor-not-allowed disabled:bg-red-300 disabled:hover:bg-red-300" />
+        </div>
+        {optionAttributes.length > 0 && <button type="button" onClick={() => setSizeGuideOpen(true)} className="mt-6 inline-flex items-center gap-2 text-base font-semibold text-zinc-950 transition-colors hover:text-[#5796d2]"><Ruler aria-hidden="true" className="size-4 -rotate-12" />Size Guide</button>}
       </div>
       {sizeGuideOpen && <div className="fixed inset-0 z-[100] grid place-items-center bg-black/55 p-4" onClick={() => setSizeGuideOpen(false)}>
         <section role="dialog" aria-modal="true" aria-labelledby="product-size-guide-title" className="w-full max-w-lg bg-white p-5 shadow-2xl sm:p-7" onClick={(event) => event.stopPropagation()}>

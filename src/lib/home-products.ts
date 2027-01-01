@@ -211,6 +211,26 @@ const hotSeed: HomeProduct[] = [
 const importedProducts = importedCatalog as unknown as HomeProduct[];
 export const catalogProducts = importedProducts;
 const importedBySlug = new Map(importedProducts.map((product) => [product.slug, product]));
+const getProductsBySlug = (slugs: readonly string[]) => slugs.flatMap((slug) => {
+  const product = importedBySlug.get(slug) ?? hotSeed.find((item) => item.slug === slug);
+  return product ? [product] : [];
+});
+const hotNewSlugs = [
+  "united-states-2026-fifa-world-cup-jersey",
+  "united-states-2026-away-jersey",
+  "turkey-2026-fifa-world-cup-jersey-2",
+  "turkey-2026-fifa-world-cup-jersey",
+  "spain-2026-fifa-world-cup-jersey",
+  "spain-2026-fifa-world-cup-away-jersey",
+] as const;
+const hotSaleSlugs = [
+  "i8-esports-travel-t-shirt",
+  "orange-tracksuit-women",
+  "pakistan-cricket-team-cap",
+  "pti-flags",
+  "pakistan-flag-face-mask",
+  "palestine-flag",
+] as const;
 const sourceRelatedProductsByCategory = importedRelatedProducts as unknown as Record<string, HomeProduct[]>;
 const manuallyAddedRelatedImages: Readonly<Record<string, string>> = {
   "brazil-2026-fifa-world-cup-jersey": "https://salmansports.com/wp-content/uploads/2026/06/Brazil-2026-FIFA-World-Cup-Jersey-300x360.webp",
@@ -513,7 +533,10 @@ const curatedRelatedSlugsByCategory: Readonly<Record<string, readonly string[]>>
 };
 export const premiumProducts = premiumSeed.map((product) => importedBySlug.get(product.slug) ?? product);
 export const heroProducts = heroSeed.map((product) => importedBySlug.get(product.slug) ?? product);
-export const hotProducts = hotSeed.map((product) => importedBySlug.get(product.slug) ?? product);
+export const hotNewProducts = getProductsBySlug(hotNewSlugs);
+export const hotFeaturedProducts = hotNewProducts;
+export const hotSaleProducts = getProductsBySlug(hotSaleSlugs);
+export const hotProducts = hotNewProducts;
 export const homeProducts = [...new Map([...premiumProducts, ...heroProducts, ...hotProducts, ...importedProducts].map((product) => [product.slug, product])).values()];
 
 export function getHomeProduct(slug: string) {

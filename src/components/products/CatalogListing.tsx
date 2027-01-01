@@ -6,6 +6,7 @@ import { useState } from "react";
 import type { HomeProduct } from "@/lib/home-products";
 import { ProductGrid } from "@/components/products/ProductGrid";
 import { Price } from "@/components/products/Price";
+import { ProductActionButton } from "@/components/products/ProductActionButton";
 import { useCartStore } from "@/store/cart-store";
 
 const pageSize = 9;
@@ -109,8 +110,8 @@ export function CatalogListing({ products, categorySlug, relatedProducts = [] }:
               <Link href={`/product/${product.slug}`} className="mt-2 line-clamp-2 block min-h-10 text-[13px] font-semibold leading-[1.25] text-[#242424] transition-colors hover:text-red-600">{product.name}</Link>
               <span className="mt-1.5 flex min-h-6 items-center justify-center"><Price product={product} className="text-sm font-bold text-red-600" /></span>
               {product.requiresSelection || product.sizes?.length || product.isPurchasable === false || !product.sourceVerified || typeof product.price !== "number"
-                ? <Link href={`/product/${product.slug}`} className={relatedActionClass}>Select options</Link>
-                : <button type="button" onClick={() => addToCart({ id: product.slug, title: product.name, image: product.image, href: `/product/${product.slug}`, price: product.price })} className={relatedActionClass}>Add to cart</button>}
+                ? <ProductActionButton label="Select options" href={`/product/${product.slug}`} className={relatedActionClass} />
+                : <ProductActionButton label="Add to cart" onClick={() => addToCart({ id: product.slug, title: product.name, image: product.image, href: `/product/${product.slug}`, price: product.price })} className={relatedActionClass} />}
             </article>)}
           </div>
         </section>}
