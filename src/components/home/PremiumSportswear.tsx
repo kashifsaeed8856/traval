@@ -1,5 +1,4 @@
-import Image from "next/image";
-import Link from "next/link";
+import { ProductCard } from "@/components/products/ProductCard";
 import { premiumProducts } from "@/lib/home-products";
 
 export function PremiumSportswear() {
@@ -10,22 +9,7 @@ export function PremiumSportswear() {
           Premium Sportswear
         </h2>
         <div className="grid grid-cols-2 gap-x-4 gap-y-8 sm:grid-cols-3 sm:gap-x-5 lg:grid-cols-6 lg:gap-x-6 lg:gap-y-10">
-          {premiumProducts.map((product) => (
-            <Link key={product.slug} href={`/products/${product.slug}`} className="group block min-w-0 text-center">
-              <div className="relative aspect-[4/5] overflow-hidden">
-                <Image
-                  src={product.image}
-                  alt={product.imageAlt}
-                  fill
-                  sizes="(max-width: 639px) 46vw, (max-width: 1023px) 30vw, 16vw"
-                  className="object-contain"
-                />
-              </div>
-              <span className="mt-3 block text-center text-[14px] font-semibold leading-[18px] text-[#242424] transition-colors group-hover:text-red-600 sm:mt-4" style={{ fontFamily: "Montserrat, sans-serif" }}>
-                {product.name}
-              </span>
-            </Link>
-          ))}
+          {premiumProducts.map((product) => <ProductCard key={product.slug} product={product} />)}
         </div>
       </div>
     </section>

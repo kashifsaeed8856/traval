@@ -1,0 +1,250 @@
+[
+  {
+    "id": 16,
+    "label": "Accessories",
+    "slug": "accessories",
+    "description": "",
+    "parentId": 0,
+    "productCount": 5
+  },
+  {
+    "id": 17,
+    "label": "Baseball",
+    "slug": "baseball",
+    "description": "",
+    "parentId": 0,
+    "productCount": 2
+  },
+  {
+    "id": 18,
+    "label": "Basketball",
+    "slug": "basketball",
+    "description": "",
+    "parentId": 0,
+    "productCount": 9
+  },
+  {
+    "id": 19,
+    "label": "Batting Gloves",
+    "slug": "batting-gloves",
+    "description": "",
+    "parentId": 0,
+    "productCount": 10
+  },
+  {
+    "id": 20,
+    "label": "Batting Helmet",
+    "slug": "batting-helmet",
+    "description": "",
+    "parentId": 0,
+    "productCount": 2
+  },
+  {
+    "id": 21,
+    "label": "Batting Pads",
+    "slug": "batting-pads",
+    "description": "",
+    "parentId": 0,
+    "productCount": 3
+  },
+  {
+    "id": 107,
+    "label": "Best Seller",
+    "slug": "best-seller",
+    "description": "",
+    "parentId": 0,
+    "productCount": 1
+  },
+  {
+    "id": 22,
+    "label": "Big Bash League",
+    "slug": "big-bash-league",
+    "description": "",
+    "parentId": 0,
+    "productCount": 11
+  },
+  {
+    "id": 23,
+    "label": "Casual",
+    "slug": "casual",
+    "description": "",
+    "parentId": 0,
+    "productCount": 13
+  },
+  {
+    "id": 24,
+    "label": "Champions Trophy",
+    "slug": "champions-trophy",
+    "description": "",
+    "parentId": 0,
+    "productCount": 7
+  },
+  {
+    "id": 25,
+    "label": "Collection",
+    "slug": "collection",
+    "description": "",
+    "parentId": 0,
+    "productCount": 4
+  },
+  {
+    "id": 26,
+    "label": "Cricket",
+    "slug": "cricket",
+    "description": "",
+    "parentId": 0,
+    "productCount": 92
+  },
+  {
+    "id": 27,
+    "label": "Customized",
+    "slug": "customized",
+    "description": "",
+    "parentId": 0,
+    "productCount": 2
+  },
+  {
+    "id": 28,
+    "label": "Esports",
+    "slug": "esports",
+    "description": "",
+    "parentId": 0,
+    "productCount": 5
+  },
+  {
+    "id": 143,
+    "label": "FIFA WC Jerseys",
+    "slug": "fifa-wc-jerseys",
+    "description": "",
+    "parentId": 0,
+    "productCount": 33
+  },
+  {
+    "id": 29,
+    "label": "Football",
+    "slug": "football",
+    "description": "",
+    "parentId": 0,
+    "productCount": 129
+  },
+  {
+    "id": 30,
+    "label": "Hard Ball Bats",
+    "slug": "hard-ball-bats",
+    "description": "",
+    "parentId": 0,
+    "productCount": 9
+  },
+  {
+    "id": 31,
+    "label": "Hoodies",
+    "slug": "hoodies",
+    "description": "",
+    "parentId": 0,
+    "productCount": 4
+  },
+  {
+    "id": 109,
+    "label": "Hot Products (Featured)",
+    "slug": "hot-products-featured",
+    "description": "",
+    "parentId": 0,
+    "productCount": 41
+  },
+  {
+    "id": 108,
+    "label": "Hot Products (New)",
+    "slug": "hot-products-new",
+    "description": "",
+    "parentId": 0,
+    "productCount": 41
+  },
+  {
+    "id": 110,
+    "label": "Hot Products (On sale)",
+    "slug": "hot-products-on-sale",
+    "description": "",
+    "parentId": 0,
+    "productCount": 41
+  },
+  {
+    "id": 32,
+    "label": "IPL Jerseys",
+    "slug": "ipl-jerseys",
+    "description": "",
+    "parentId": 0,
+    "productCount": 8
+  },
+  {
+    "id": 33,
+    "label": "Keeping Gloves",
+    "slug": "keeping-gloves",
+    "description": "",
+    "parentId": 0,
+    "productCount": 1
+  },
+  {
+    "id": 34,
+    "label": "Kit Bags",
+    "slug": "kit-bags",
+    "description": "",
+    "parentId": 0,
+    "productCount": 1
+  },
+  {
+    "id": 35,
+    "label": "Men",
+    "slug": "men",
+    "description": "",
+    "parentId": 0,
+    "productCount": 11
+  },
+  {
+    "id": 36,
+    "label": "PSL Jerseys",
+    "slug": "psl-jerseys",
+    "description": "",
+    "parentId": 0,
+    "productCount": 19
+  },
+  {
+    "id": 37,
+    "label": "PTI Merchandise",
+    "slug": "pti-merchandise",
+    "description": "",
+    "parentId": 0,
+    "productCount": 12
+  },
+  {
+    "id": 38,
+    "label": "Sports Equipment",
+    "slug": "sports-equipment",
+    "description": "",
+    "parentId": 0,
+    "productCount": 27
+  },
+  {
+    "id": 39,
+    "label": "T-Shirts",
+    "slug": "t-shirts",
+    "description": "",
+    "parentId": 0,
+    "productCount": 43
+  },
+  {
+    "id": 41,
+    "label": "The Hundred",
+    "slug": "the-hundred",
+    "description": "",
+    "parentId": 0,
+    "productCount": 8
+  },
+  {
+    "id": 42,
+    "label": "Women",
+    "slug": "women",
+    "description": "",
+    "parentId": 0,
+    "productCount": 14
+  }
+]

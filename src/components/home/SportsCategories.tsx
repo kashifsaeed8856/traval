@@ -2,14 +2,14 @@ import Image from "next/image";
 import Link from "next/link";
 
 const categories = [
-  { label: "Football", href: "/football", image: "/images/shop/category-football.jpg", alt: "Football jersey from the Salman Sports collection" },
-  { label: "cricket", href: "/cricket", image: "/images/shop/category-cricket.jpg", alt: "Cricket jersey from the Salman Sports collection" },
-  { label: "PSL", href: "/sportswear/psl-jerseys", image: "/images/shop/category-psl.jpg", alt: "Peshawar Zalmi PSL jersey" },
-  { label: "ipl", href: "/sportswear/ipl-jerseys", image: "/images/shop/category-ipl.jpg", alt: "Chennai Super Kings IPL jersey" },
-  { label: "Basketball", href: "/basketball", image: "/images/shop/category-basketball.jpg", alt: "Basketball jersey" },
-  { label: "ct25 jerseys", href: "/sportswear/champions-trophy", image: "/images/shop/category-ct25.jpg", alt: "Afghanistan Champions Trophy cricket shirt" },
-  { label: "PTI Merch", href: "/casual/pti-merchandise", image: "/images/shop/category-pti.jpg", alt: "PTI merchandise shirt" },
-  { label: "FIFA WC Jerseys", href: "/sportswear/fifa-wc-jerseys", image: "/images/shop/portugal-2026-fifa-world-cup-jersey.webp", alt: "Red Portugal FIFA World Cup jersey" },
+  { label: "Football", href: "/product-category/football", image: "/images/shop/category-football.jpg", alt: "Football jersey from the Salman Sports collection" },
+  { label: "cricket", href: "/product-category/cricket", image: "/images/shop/category-cricket.jpg", alt: "Cricket jersey from the Salman Sports collection" },
+  { label: "PSL", href: "/product-category/psl-jerseys", image: "/images/shop/category-psl.jpg", alt: "Peshawar Zalmi PSL jersey" },
+  { label: "ipl", href: "/product-category/ipl-jerseys", image: "/images/shop/category-ipl.jpg", alt: "Chennai Super Kings IPL jersey" },
+  { label: "Basketball", href: "/product-category/basketball", image: "/images/shop/category-basketball.jpg", alt: "Basketball jersey" },
+  { label: "ct25 jerseys", href: "/product-category/champions-trophy", image: "/images/shop/category-ct25.jpg", alt: "Afghanistan Champions Trophy cricket shirt" },
+  { label: "PTI Merch", href: "/product-category/pti-merchandise", image: "/images/shop/category-pti.jpg", alt: "PTI merchandise shirt" },
+  { label: "FIFA WC Jerseys", href: "/product-category/fifa-wc-jerseys", image: "/images/shop/portugal-2026-fifa-world-cup-jersey.webp", alt: "Red Portugal FIFA World Cup jersey" },
 ];
 
 export function SportsCategories() {

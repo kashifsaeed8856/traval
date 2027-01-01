@@ -17,23 +17,25 @@ export const navigationItems: NavigationItem[] = [
     id: "sports",
     label: "Sports",
     href: "/sports",
-    items: catalogCategories.sports.map(({ label, slug }) => ({ label, href: `/sports/${slug}` })),
+    items: catalogCategories.sports.map(({ label, slug }) => ({ label, href: `/product-category/${slug}` })),
   },
   {
     id: "sportswear",
     label: "Sportswear",
     href: "/sportswear",
-    items: catalogCategories.sportswear.map(({ label, slug }) => ({ label, href: `/sportswear/${slug}` })),
+    items: catalogCategories.sportswear
+      .filter(({ slug }) => slug !== "champions-trophy" && slug !== "fifa-wc-jerseys")
+      .map(({ label, slug }) => ({ label: slug === "psl-jerseys" ? "PSL" : label, href: `/product-category/${slug}` })),
   },
-  { id: "football", label: "Football", href: "/football" },
-  { id: "cricket", label: "Cricket", href: "/cricket" },
+  { id: "football", label: "Football", href: "/product-category/football" },
+  { id: "cricket", label: "Cricket", href: "/product-category/cricket" },
   {
     id: "casual",
     label: "Casual",
     href: "/casual",
-    items: catalogCategories.casual.map(({ label, slug }) => ({ label, href: `/casual/${slug}` })),
+    items: catalogCategories.casual.map(({ label, slug }) => ({ label, href: `/product-category/${slug}` })),
   },
-  { id: "custom-kits", label: "Custom kits", href: "/teams" },
+  { id: "custom-kits", label: "Custom kits", href: "/product-category/customized" },
 ];
 
 const searchCandidates = navigationItems.flatMap((item) => item.items ?? (item.href ? [{ label: item.label, href: item.href }] : []));

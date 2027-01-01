@@ -1,14 +1,19 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { useRouter } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
-import { Heart, Search, ShoppingBag, ShoppingCart, X } from "lucide-react";
+import { Heart, Scale, Search, ShoppingBag, ShoppingCart, X } from "lucide-react";
 import { searchableNavigationLinks } from "@/lib/site-navigation";
 import { useWishlistStore } from "@/store/wishlist-store";
 import { useCartStore } from "@/store/cart-store";
+import { homeProducts } from "@/lib/home-products";
+import { useCompareStore } from "@/store/compare-store";
+import { formatPKR } from "@/lib/price-format";
 
 export function HeaderActions() {
+  const router = useRouter();
   const [searchOpen, setSearchOpen] = useState(false);
   const [wishlistOpen, setWishlistOpen] = useState(false);
   const [cartOpen, setCartOpen] = useState(false);
@@ -17,12 +22,14 @@ export function HeaderActions() {
   const wishlistItems = useWishlistStore((state) => state.items);
   const removeFromWishlist = useWishlistStore((state) => state.remove);
   const cartItems = useCartStore((state) => state.items);
+  const compareCount = useCompareStore((state) => state.items.length);
   const removeFromCart = useCartStore((state) => state.remove);
   const setCartQuantity = useCartStore((state) => state.setQuantity);
 
   useEffect(() => {
     void useWishlistStore.persist.rehydrate();
     void useCartStore.persist.rehydrate();
+    void useCompareStore.persist.rehydrate();
   }, []);
 
   useEffect(() => {
@@ -46,6 +53,9 @@ export function HeaderActions() {
   const results = normalizedQuery
     ? searchableNavigationLinks.filter((link) => link.label.toLocaleLowerCase().includes(normalizedQuery))
     : searchableNavigationLinks.filter((link) => ["Football", "Cricket", "All sports"].includes(link.label));
+  const productResults = normalizedQuery
+    ? homeProducts.filter((product) => `${product.name} ${product.category}`.toLocaleLowerCase().includes(normalizedQuery)).slice(0, 6)
+    : [];
 
   function toggleSearch() {
     setCartOpen(false);
@@ -67,6 +77,16 @@ export function HeaderActions() {
 
   return (
     <div className="relative flex items-center justify-end gap-0 sm:gap-2 xl:justify-self-end">
+      <button
+        type="button"
+        aria-label={`Compare products, ${compareCount} selected`}
+        onClick={() => { setSearchOpen(false); setWishlistOpen(false); setCartOpen(false); router.push("/compare"); }}
+        className="relative grid size-9 place-items-center rounded-full text-zinc-800 transition-colors hover:bg-zinc-100 hover:text-red-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-600 sm:size-10"
+      >
+        <Scale aria-hidden="true" className="size-[19px]" />
+        {compareCount > 0 && <span className="absolute right-0 top-0 grid min-w-4 place-items-center rounded-full bg-red-600 px-1 text-[9px] font-bold leading-4 text-white">{compareCount}</span>}
+      </button>
+
       <button
         type="button"
         aria-label={searchOpen ? "Close search" : "Open search"}
@@ -99,7 +119,7 @@ export function HeaderActions() {
         className="group flex h-9 items-center gap-1 rounded-full px-0.5 text-zinc-900 transition-colors hover:bg-zinc-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-600 sm:h-10 sm:gap-2 sm:px-3"
       >
         <ShoppingCart aria-hidden="true" className="hidden size-[17px] text-zinc-700 sm:block" />
-        <span className="hidden text-[11px] font-semibold tabular-nums sm:inline">{cartItems.length ? `${cartItems.reduce((count, item) => count + item.quantity, 0)} items` : "Rs0.00"}</span>
+        <span className="hidden text-[11px] font-semibold tabular-nums sm:inline">{cartItems.length ? `${cartItems.reduce((count, item) => count + item.quantity, 0)} items` : "Cart"}</span>
         <span className="relative grid size-8 place-items-center rounded-full transition-colors group-hover:text-red-600">
           <ShoppingBag aria-hidden="true" className="size-[19px]" />
         </span>
@@ -122,6 +142,10 @@ export function HeaderActions() {
             />
             <kbd className="hidden rounded border border-zinc-200 px-1.5 py-0.5 text-[10px] text-zinc-400 sm:block">ESC</kbd>
           </div>
+          {productResults.length > 0 && <>
+            <p className="mb-2 mt-4 text-[10px] font-bold uppercase tracking-[0.14em] text-zinc-400">Products</p>
+            <div className="grid gap-1" aria-live="polite">{productResults.map((product) => <Link key={product.slug} href={`/product/${product.slug}`} onClick={() => setSearchOpen(false)} className="flex items-center gap-3 rounded-lg px-2 py-2 transition-colors hover:bg-red-50"><Image src={product.image} alt="" width={36} height={44} className="h-11 w-9 object-contain" /><span className="min-w-0 flex-1 text-xs font-semibold leading-5 text-zinc-800">{product.name}</span><span className="text-[10px] text-zinc-500">{product.price === undefined ? "Price unavailable" : formatPKR(product.price)}</span></Link>)}</div>
+          </>}
           <p className="mb-2 mt-4 text-[10px] font-bold uppercase tracking-[0.14em] text-zinc-400">{normalizedQuery ? "Matching sections" : "Popular sections"}</p>
           <div className="grid gap-1" aria-live="polite">
             {results.map((result) => (
@@ -129,7 +153,7 @@ export function HeaderActions() {
                 {result.label}<span aria-hidden="true" className="text-red-500">↗</span>
               </Link>
             ))}
-            {results.length === 0 && <p className="rounded-lg bg-zinc-50 px-3 py-3 text-sm text-zinc-500">No matching sections. Try a sport or team name.</p>}
+            {results.length === 0 && productResults.length === 0 && <p className="rounded-lg bg-zinc-50 px-3 py-3 text-sm text-zinc-500">No matching products or sections. Try a sport or team name.</p>}
           </div>
         </section>
       )}
@@ -178,13 +202,13 @@ export function HeaderActions() {
               {cartItems.map((item) => (
                 <li key={item.id} className="flex items-center gap-3 border-b border-zinc-100 pb-3">
                   <Image src={item.image} alt="" width={44} height={52} className="h-[52px] w-11 bg-zinc-50 object-contain p-1" />
-                  <div className="min-w-0 flex-1"><Link href={item.href} onClick={() => setCartOpen(false)} className="block text-xs font-semibold leading-4 text-zinc-800 hover:text-red-600">{item.title}</Link><span className="mt-1 block text-[10px] text-zinc-500">{item.price === undefined ? "Price on request" : `Rs ${item.price.toLocaleString("en-PK")}`}</span><div className="mt-2 inline-flex items-center border border-zinc-200"><button type="button" aria-label={`Decrease quantity of ${item.title}`} onClick={() => setCartQuantity(item.id, item.quantity - 1)} className="grid size-7 place-items-center text-sm hover:text-red-600">−</button><span className="min-w-6 text-center text-[11px] tabular-nums">{item.quantity}</span><button type="button" aria-label={`Increase quantity of ${item.title}`} onClick={() => setCartQuantity(item.id, item.quantity + 1)} className="grid size-7 place-items-center text-sm hover:text-red-600">+</button></div></div>
+                  <div className="min-w-0 flex-1"><Link href={item.href} onClick={() => setCartOpen(false)} className="block text-xs font-semibold leading-4 text-zinc-800 hover:text-red-600">{item.title}</Link><span className="mt-1 block text-[10px] text-zinc-500">{item.price === undefined ? "Price on request" : formatPKR(item.price)}</span><div className="mt-2 inline-flex items-center border border-zinc-200"><button type="button" aria-label={`Decrease quantity of ${item.title}`} onClick={() => setCartQuantity(item.id, item.quantity - 1)} className="grid size-7 place-items-center text-sm hover:text-red-600">−</button><span className="min-w-6 text-center text-[11px] tabular-nums">{item.quantity}</span><button type="button" aria-label={`Increase quantity of ${item.title}`} onClick={() => setCartQuantity(item.id, item.quantity + 1)} className="grid size-7 place-items-center text-sm hover:text-red-600">+</button></div></div>
                   <button type="button" onClick={() => removeFromCart(item.id)} aria-label={`Remove ${item.title} from bag`} className="grid size-8 place-items-center rounded-full text-zinc-400 hover:bg-red-50 hover:text-red-600"><X aria-hidden="true" className="size-4" /></button>
                 </li>
               ))}
             </ul>
           )}
-          <div className="flex items-center justify-between border-t border-zinc-100 pt-4 text-sm"><span className="text-zinc-500">Subtotal</span><span className="font-semibold">{cartItems.length > 0 && cartItems.every((item) => item.price !== undefined) ? `Rs ${cartItems.reduce((total, item) => total + (item.price ?? 0) * item.quantity, 0).toLocaleString("en-PK")}` : "Price on request"}</span></div>
+          <div className="flex items-center justify-between border-t border-zinc-100 pt-4 text-sm"><span className="text-zinc-500">Subtotal</span><span className="font-semibold">{cartItems.length > 0 && cartItems.every((item) => item.price !== undefined) ? formatPKR(cartItems.reduce((total, item) => total + (item.price ?? 0) * item.quantity, 0)) : "Price on request"}</span></div>
           {cartItems.length > 0 && <a href="https://wa.link/nx3dft" target="_blank" rel="noreferrer" className="mt-4 flex min-h-11 items-center justify-center rounded-full bg-zinc-950 px-4 text-xs font-bold uppercase tracking-[0.1em] text-white transition-colors hover:bg-red-600">Request order details</a>}
           {cartItems.length === 0 && <Link href="/sportswear" onClick={() => setCartOpen(false)} className="mt-4 flex min-h-11 items-center justify-center rounded-full bg-zinc-950 px-4 text-xs font-bold uppercase tracking-[0.1em] text-white transition-colors hover:bg-red-600">Explore sportswear</Link>}
         </section>

@@ -4,9 +4,9 @@ export interface FooterLink {
 }
 
 export const customerCareLinks: FooterLink[] = [
-  { label: "Privacy Policy", href: "https://salmansports.com/privacy-policy/" },
-  { label: "Terms & Conditions", href: "https://salmansports.com/terms-conditions/" },
-  { label: "Return & Refund Policy", href: "https://salmansports.com/return-refund-policy/" },
+  { label: "Privacy Policy", href: "/privacy-policy/#privacy" },
+  { label: "Terms & Conditions", href: "/privacy-policy/#terms" },
+  { label: "Return & Refund Policy", href: "/privacy-policy/#returns" },
 ];
 
 // Add a verified URL when the brand's social destinations are supplied.

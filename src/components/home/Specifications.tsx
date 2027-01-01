@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
-import { premiumProducts } from "@/lib/home-products";
+import { homeProducts, premiumProducts } from "@/lib/home-products";
+import { Price } from "@/components/products/Price";
 
 const specifications = [
   { title: "Dri-Fit Fabric", text: "Breathable fabric for long-lasting performance whole day" },
@@ -12,7 +13,7 @@ const specifications = [
 ];
 
 export function Specifications() {
-  const featuredProduct = premiumProducts.find((product) => product.slug === "pakistan-cricket-world-cup-jersey-2023")!;
+  const featuredProduct = homeProducts.find((product) => product.slug === "pakistan-asia-cup-cricket-shirt-2025") ?? premiumProducts[0];
 
   return (
     <section className="bg-[#fafafa] py-12 sm:py-16 lg:py-20">
@@ -31,11 +32,19 @@ export function Specifications() {
           </div>
         </div>
 
-        <aside className="flex flex-col items-center border-t border-[#d1d5db] pt-6 text-center sm:pt-8 lg:border-l lg:border-t-0 lg:py-0 lg:pl-8">
-          <Link href={`/products/${featuredProduct.slug}`} aria-label={`View ${featuredProduct.name}`} className="relative block aspect-[4/5] w-full max-w-[220px]">
-            <Image src={featuredProduct.image} alt={featuredProduct.imageAlt} fill sizes="(max-width: 1023px) 55vw, 220px" className="object-contain" />
-          </Link>
-          <p className="mt-3 text-base text-[#242424]">Available now</p>
+        <aside className="border-t border-[#d1d5db] pt-6 sm:pt-8 lg:border-l lg:border-t-0 lg:py-0 lg:pl-8">
+          <div className="overflow-hidden bg-white text-center shadow-[0_8px_32px_rgba(0,0,0,0.06)]">
+            <Link href={`/product/${featuredProduct.slug}`} aria-label={`View ${featuredProduct.name}`} className="relative mx-auto block aspect-[4/4.3] w-full max-w-[240px]">
+              <Image src={featuredProduct.image} alt={featuredProduct.imageAlt} fill sizes="(max-width: 1023px) 55vw, 220px" className="object-contain p-3" />
+            </Link>
+            <div className="px-4 pb-5">
+              <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-red-600">Featured jersey</p>
+              <h3 className="mt-2 text-base font-semibold leading-5 text-[#242424]">{featuredProduct.name}</h3>
+              <p className="mt-3 text-xs font-medium uppercase tracking-[0.12em] text-zinc-500">Available now</p>
+              <Price product={featuredProduct} className="mt-1 block text-lg font-semibold text-red-600" />
+              <Link href={`/product/${featuredProduct.slug}`} className="mt-4 flex min-h-12 w-full items-center justify-center rounded-md bg-red-600 px-4 text-sm font-bold text-white transition-colors hover:bg-red-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-700">Purchase Now</Link>
+            </div>
+          </div>
         </aside>
       </div>
     </section>

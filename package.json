@@ -6,6 +6,7 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
+    "catalog:sync": "node scripts/sync-catalog.mjs",
     "lint": "eslint",
     "typecheck": "tsc --noEmit"
   },

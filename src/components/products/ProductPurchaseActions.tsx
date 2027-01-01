@@ -1,15 +1,91 @@
 "use client";
 
 import { MessageCircle, ShoppingBag } from "lucide-react";
+import Image from "next/image";
+import { useMemo, useState } from "react";
 import { useCartStore } from "@/store/cart-store";
 import type { HomeProduct } from "@/lib/home-products";
 
 export function ProductPurchaseActions({ product }: { product: HomeProduct }) {
   const add = useCartStore((state) => state.add);
+  const [selection, setSelection] = useState<Record<string, string>>({});
+  const [quantity, setQuantity] = useState(1);
+  const [sizeGuideOpen, setSizeGuideOpen] = useState(false);
+  const optionAttributes = useMemo(() => product.attributes?.length
+    ? product.attributes.map((attribute) => ({
+      ...attribute,
+      options: product.attributes?.length === 1 && product.sizes?.length ? product.sizes : attribute.options,
+    }))
+    : product.sizes?.length ? [{ name: "Size", options: product.sizes }] : [], [product.attributes, product.sizes]);
+  const chosenVariation = product.variations?.find((variation) =>
+    optionAttributes.every(({ name }) => variation.attributes[name] === selection[name]),
+  );
+  const complete = optionAttributes.every(({ name }) => Boolean(selection[name]));
+  const canAdd = product.sourceVerified && product.isPurchasable !== false && typeof product.price === "number" && (!product.requiresSelection || (complete && Boolean(chosenVariation?.available)));
+
+  const selectOption = (attributeName: string, value: string) => {
+    setSelection((current) => ({ ...current, [attributeName]: value }));
+  };
+
+  const addSelected = () => {
+    if (!canAdd) return;
+    const chosen = optionAttributes.map(({ name }) => `${name}: ${selection[name]}`).join(" · ");
+    const price = chosenVariation?.price ?? product.price;
+    if (typeof price !== "number") return;
+    add({
+      id: optionAttributes.length ? `${product.slug}:${optionAttributes.map(({ name }) => selection[name]).join("|")}` : product.slug,
+      title: chosen ? `${product.name} — ${chosen}` : product.name,
+      image: product.image,
+      href: `/product/${product.slug}`,
+      price,
+    });
+    for (let index = 1; index < quantity; index += 1) {
+      add({
+        id: optionAttributes.length ? `${product.slug}:${optionAttributes.map(({ name }) => selection[name]).join("|")}` : product.slug,
+        title: chosen ? `${product.name} — ${chosen}` : product.name,
+        image: product.image,
+        href: `/product/${product.slug}`,
+        price,
+      });
+    }
+  };
+
   return (
-    <div className="mt-7 flex flex-wrap gap-3">
-      <button type="button" onClick={() => add({ id: product.slug, title: product.name, image: product.image, href: `/products/${product.slug}`, price: product.price })} className="inline-flex min-h-12 items-center gap-2 bg-zinc-950 px-5 text-[10px] font-bold uppercase tracking-[0.12em] text-white transition-colors hover:bg-red-600"><ShoppingBag aria-hidden="true" className="size-4" /> Add to bag</button>
-      <a href="https://wa.link/nx3dft" target="_blank" rel="noreferrer" className="inline-flex min-h-12 items-center gap-2 border border-zinc-300 px-5 text-[10px] font-bold uppercase tracking-[0.12em] text-zinc-900 transition-colors hover:border-zinc-900"><MessageCircle aria-hidden="true" className="size-4" /> Ask about this product</a>
+    <div className="mt-7">
+      {optionAttributes.length > 0 ? <div className="grid gap-5">{optionAttributes.map(({ name, options }) => (
+        <fieldset key={name}>
+          <legend className="mb-3 text-xs font-bold uppercase tracking-wider text-zinc-900">{name} <span className="font-normal normal-case tracking-normal text-zinc-500">{selection[name] || "Choose an option"}</span></legend>
+          {optionAttributes.length === 1 ? <div className="flex flex-wrap gap-2">{options.map((option) => {
+            const available = !product.variations?.length || product.variations.some((variation) => variation.available && variation.attributes[name] === option);
+            return <button key={option} type="button" disabled={!available} aria-pressed={selection[name] === option} onClick={() => selectOption(name, option)} className={`min-h-10 min-w-11 border px-3 text-xs font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-35 ${selection[name] === option ? "border-zinc-950 bg-zinc-950 text-white" : "border-zinc-300 text-zinc-800 hover:border-zinc-900"}`}>{option}</button>;
+          })}</div> : <select aria-label={name} value={selection[name] ?? ""} onChange={(event) => selectOption(name, event.target.value)} className="h-11 min-w-48 border border-zinc-300 bg-white px-3 text-sm text-zinc-900"><option value="">Choose {name.toLowerCase()}</option>{options.map((option) => {
+            const available = !product.variations?.length || product.variations.some((variation) => variation.available && variation.attributes[name] === option && optionAttributes.every((other) => other.name === name || !selection[other.name] || variation.attributes[other.name] === selection[other.name]));
+            return <option key={option} value={option} disabled={!available}>{option}{available ? "" : " (unavailable)"}</option>;
+          })}</select>}
+        </fieldset>
+      ))}</div> : product.requiresSelection ? <p className="mb-4 max-w-lg text-sm leading-6 text-zinc-600">Source options need review. Contact the store to confirm the required selections before ordering.</p> : null}
+      <div className="mt-5 w-fit max-w-full border border-zinc-200 bg-white px-3 py-2.5 shadow-[0_5px_20px_rgba(0,0,0,0.06)]">
+        <a href="https://wa.link/nx3dft" target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 text-xs font-medium text-zinc-700 transition-colors hover:text-red-600"><MessageCircle aria-hidden="true" className="size-4 text-green-600" />For International &amp; Customized Orders</a>
+        <Image src="/images/delivery-countries.svg" alt="Delivering in Pakistan, United Kingdom, Australia, Canada, South Africa, United States, United Arab Emirates, and Saudi Arabia. For other countries, contact us by email or WhatsApp." width={600} height={105} className="mt-2 h-auto w-[min(100%,600px)]" />
+      </div>
+      {optionAttributes.length > 0 && Object.keys(selection).length > 0 && <button type="button" onClick={() => setSelection({})} className="mt-3 text-xs font-semibold text-zinc-500 underline underline-offset-4 hover:text-red-600">Clear selections</button>}
+      <div className="mt-6 flex flex-wrap items-end gap-3">
+        <label className="grid gap-2 text-xs font-semibold text-zinc-700">Quantity
+          <input type="number" min={1} max={20} value={quantity} onChange={(event) => setQuantity(Math.max(1, Math.min(20, Number(event.target.value) || 1)))} className="h-12 w-20 border border-zinc-300 px-3 text-sm text-zinc-900" />
+        </label>
+        <button type="button" disabled={!canAdd} onClick={addSelected} className="inline-flex min-h-12 items-center gap-2 rounded-sm bg-red-600 px-5 text-[10px] font-bold uppercase tracking-[0.12em] text-white transition duration-200 hover:-translate-y-0.5 hover:bg-red-700 disabled:cursor-not-allowed disabled:bg-zinc-300"><ShoppingBag aria-hidden="true" className="size-4" /> Add to Cart</button>
+        {optionAttributes.length > 0 && <button type="button" onClick={() => setSizeGuideOpen(true)} className="inline-flex min-h-12 items-center border border-zinc-300 px-5 text-xs font-semibold text-zinc-900 transition-colors hover:border-zinc-900">Size Guide</button>}
+      </div>
+      {sizeGuideOpen && <div className="fixed inset-0 z-[100] grid place-items-center bg-black/55 p-4" onClick={() => setSizeGuideOpen(false)}>
+        <section role="dialog" aria-modal="true" aria-labelledby="product-size-guide-title" className="w-full max-w-lg bg-white p-5 shadow-2xl sm:p-7" onClick={(event) => event.stopPropagation()}>
+          <div className="flex items-start justify-between gap-5">
+            <div><h2 id="product-size-guide-title" className="text-xl font-semibold text-zinc-950">Size Guide</h2><p className="mt-1 text-sm text-zinc-500">Available sizes for {product.name}</p></div>
+            <button type="button" aria-label="Close size guide" onClick={() => setSizeGuideOpen(false)} className="grid size-9 shrink-0 place-items-center border border-zinc-200 text-xl leading-none text-zinc-600 hover:text-zinc-950">×</button>
+          </div>
+          <div className="mt-5 grid grid-cols-3 gap-2 sm:grid-cols-4">{optionAttributes.flatMap(({ name, options }) => options.map((option) => <button key={`${name}-${option}`} type="button" onClick={() => { selectOption(name, option); setSizeGuideOpen(false); }} className={`min-h-10 border px-2 text-xs font-semibold transition-colors ${selection[name] === option ? "border-zinc-950 bg-zinc-950 text-white" : "border-zinc-300 text-zinc-800 hover:border-zinc-900"}`}>{option}</button>))}</div>
+          <p className="mt-4 text-xs leading-5 text-zinc-500">Choose a size to select it for your order. Contact us on WhatsApp if you need help with sizing.</p>
+        </section>
+      </div>}
     </div>
   );
 }
