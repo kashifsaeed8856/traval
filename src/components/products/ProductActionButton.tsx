@@ -23,8 +23,8 @@ export function ProductActionButton({ label, className, href, onClick, disabled 
   const buttonClassName = `${styles.button} ${className}`;
 
   if (href) {
-    return <Link href={href} aria-label={label} data-tooltip={label} className={buttonClassName}>{content}</Link>;
+    return <Link href={href} aria-label={label} className={buttonClassName}>{content}</Link>;
   }
 
-  return <button type="button" aria-label={label} data-tooltip={label} onClick={onClick} disabled={disabled} className={buttonClassName}>{content}</button>;
+  return <button type="button" aria-label={label} onClick={onClick} disabled={disabled} className={buttonClassName}>{content}</button>;
 }
