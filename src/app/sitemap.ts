@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { canonicalSiteUrl as siteUrl } from "@/lib/site-seo";
 import importedCategories from "@/lib/imported-categories.json";
 import { catalogCategories } from "@/lib/catalog-categories";
 import { homeProducts } from "@/lib/home-products";
@@ -13,7 +14,6 @@ function sourcePath(category: { slug: string; parentId: number }): string {
 }
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL ?? (process.env.NODE_ENV === "development" ? "http://localhost:3000" : "https://salmansports.com")).replace(/\/$/, "");
   const categoryPaths = new Set<string>();
 
   for (const group of Object.values(catalogCategories)) {

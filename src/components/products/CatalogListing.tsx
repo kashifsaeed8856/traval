@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useState } from "react";
 import type { HomeProduct } from "@/lib/home-products";
 import { ProductGrid } from "@/components/products/ProductGrid";
+import { Price } from "@/components/products/Price";
 import { useCartStore } from "@/store/cart-store";
 
 const pageSize = 9;
@@ -23,17 +24,9 @@ const categories = [
   ["Baseball", "baseball"],
 ] as const;
 
-function relatedPrice(product: HomeProduct) {
-  const formatReferencePrice = (amount: number) => `₨${amount.toLocaleString("en-PK", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
-  const isSale = typeof product.salePrice === "number" && typeof product.regularPrice === "number" && product.salePrice < product.regularPrice;
-  if (isSale) return <><del className="mr-1 text-zinc-400">{formatReferencePrice(product.regularPrice!)}</del>{formatReferencePrice(product.salePrice!)}</>;
-  return product.sourceVerified && typeof product.price === "number" ? formatReferencePrice(product.price) : "Price on request";
-}
-
 export function CatalogListing({ products, categorySlug, relatedProducts = [] }: { products: HomeProduct[]; categorySlug?: string; relatedProducts?: HomeProduct[] }) {
   const addToCart = useCartStore((state) => state.add);
-  const relatedActionClass = "mt-2 flex h-9 w-full shrink-0 items-center justify-center whitespace-nowrap rounded bg-red-600 px-2 text-white transition-colors hover:bg-red-700";
-  const relatedActionStyle = { fontFamily: "Roboto, sans-serif", fontSize: "16px", fontWeight: 500, lineHeight: "16px", color: "#fff" } as const;
+  const relatedActionClass = "mt-3 flex min-h-10 w-full shrink-0 items-center justify-center whitespace-nowrap rounded-lg bg-red-600 px-2 text-sm font-semibold text-white shadow-sm transition hover:bg-red-700 hover:shadow focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-700";
   const [sort, setSort] = useState("default");
   const [minPrice, setMinPrice] = useState("");
   const [maxPrice, setMaxPrice] = useState("");
@@ -83,10 +76,10 @@ export function CatalogListing({ products, categorySlug, relatedProducts = [] }:
         </section>
 
         {categorySlug === "baseball" ? <section aria-labelledby="filters-heading" className="mt-8 py-5">
-          <h2 id="filters-heading" className="text-3xl font-semibold text-zinc-900">Filters</h2>
+          <h2 id="filters-heading" className="text-xl font-bold tracking-tight text-zinc-900">Filters</h2>
         </section> : <section aria-labelledby="filters-heading" className="mt-8 border-t border-zinc-200 pt-5">
-          <h2 id="filters-heading" className="text-3xl font-semibold text-zinc-900">Filters</h2>
-          <h3 className="mt-5 text-2xl font-medium text-zinc-800">Price</h3>
+          <h2 id="filters-heading" className="text-xl font-bold tracking-tight text-zinc-900">Filters</h2>
+          <h3 className="mt-5 text-xs font-bold uppercase tracking-[0.12em] text-zinc-500">Price range</h3>
           <div className="mt-3">
             <div className="relative h-6" aria-label={`Price range Rs ${minValue} to Rs ${maxValue}`}>
               <div className="absolute inset-x-2 top-[10px] h-1 rounded-full bg-zinc-200">
@@ -95,26 +88,29 @@ export function CatalogListing({ products, categorySlug, relatedProducts = [] }:
               <input aria-label="Minimum price filter" type="range" min={priceMin} max={priceMax} value={minValue} onChange={(event) => updateRange(setMinPrice, Math.min(Number(event.target.value), maxValue), priceMin)} className="catalog-price-range" />
               <input aria-label="Maximum price filter" type="range" min={priceMin} max={priceMax} value={maxValue} onChange={(event) => updateRange(setMaxPrice, Math.max(Number(event.target.value), minValue), priceMax)} className="catalog-price-range" />
             </div>
-            <div className="mt-3 flex items-center justify-between gap-3 text-sm text-[#24314c]">
-              <output className="min-w-[80px] rounded border border-[#33425e] px-3 py-3">Rs{minValue.toLocaleString("en-PK")}</output>
-              <output className="min-w-[80px] rounded border border-[#33425e] px-3 py-3 text-right">Rs{maxValue.toLocaleString("en-PK")}</output>
+            <div className="mt-3 flex items-center justify-between gap-3 text-sm font-semibold text-zinc-800">
+              <output className="min-w-[80px] rounded-lg border border-zinc-200 bg-zinc-50 px-3 py-2.5">Rs {minValue.toLocaleString("en-PK")}</output>
+              <output className="min-w-[80px] rounded-lg border border-zinc-200 bg-zinc-50 px-3 py-2.5 text-right">Rs {maxValue.toLocaleString("en-PK")}</output>
             </div>
             {(minPrice || maxPrice) && <button type="button" onClick={() => { setMinPrice(""); setMaxPrice(""); setPage(1); }} className="mt-3 text-xs font-semibold text-red-600 hover:text-red-800">Clear price filter</button>}
           </div>
         </section>}
 
         {relatedProducts.length > 0 && <section aria-labelledby="related-heading" className={`mt-8 pt-5 ${categorySlug === "baseball" ? "" : "border-t border-zinc-200"}`}>
-          <h2 id="related-heading" className="mb-4 text-xl font-semibold leading-7 text-[#242424]">Related products</h2>
-          <div className="grid grid-cols-2 gap-x-3 gap-y-5">
-            {relatedProducts.slice(0, 6).map((product) => <article key={product.slug} className="min-w-0 text-center">
-              <Link href={`/product/${product.slug}`} className="relative mx-auto block aspect-[5/6] w-full max-w-[124px] overflow-hidden bg-white">
-                {product.image ? <Image src={product.image} alt={product.imageAlt} fill sizes="124px" className="scale-[1.06] object-contain" /> : <span className="grid h-full place-items-center text-[10px] text-zinc-500">Image unavailable</span>}
+          <div className="mb-4 flex items-center justify-between gap-3">
+            <h2 id="related-heading" className="text-xl font-bold leading-7 tracking-tight text-[#202020]">Related products</h2>
+            <span aria-hidden="true" className="h-px flex-1 bg-zinc-200" />
+          </div>
+          <div className="grid grid-cols-2 gap-3">
+            {relatedProducts.slice(0, 6).map((product) => <article key={product.slug} className="group min-w-0 rounded-xl border border-zinc-200 bg-white p-2 text-center shadow-sm transition duration-200 hover:-translate-y-0.5 hover:border-zinc-300 hover:shadow-md sm:p-2.5">
+              <Link href={`/product/${product.slug}`} aria-label={`View ${product.name}`} className="relative block aspect-[4/5] overflow-hidden rounded-lg bg-zinc-50">
+                {product.image ? <Image src={product.image} alt={product.imageAlt} fill sizes="(max-width: 1023px) 40vw, 140px" className="object-contain p-1.5 transition-transform duration-300 group-hover:scale-[1.04]" /> : <span className="grid h-full place-items-center text-xs text-zinc-500">Image unavailable</span>}
               </Link>
-              <Link href={`/product/${product.slug}`} className="mt-2 line-clamp-2 block min-h-8 text-xs font-medium leading-4 text-[#242424] hover:text-red-600">{product.name}</Link>
-              <span className="mt-1 flex min-h-5 items-center justify-center text-xs font-semibold text-red-600">{relatedPrice(product)}</span>
+              <Link href={`/product/${product.slug}`} className="mt-2 line-clamp-2 block min-h-10 text-[13px] font-semibold leading-[1.25] text-[#242424] transition-colors hover:text-red-600">{product.name}</Link>
+              <span className="mt-1.5 flex min-h-6 items-center justify-center"><Price product={product} className="text-sm font-bold text-red-600" /></span>
               {product.requiresSelection || product.sizes?.length || product.isPurchasable === false || !product.sourceVerified || typeof product.price !== "number"
-                ? <Link href={`/product/${product.slug}`} className={relatedActionClass} style={relatedActionStyle}>Select options</Link>
-                : <button type="button" onClick={() => addToCart({ id: product.slug, title: product.name, image: product.image, href: `/product/${product.slug}`, price: product.price })} className={relatedActionClass} style={relatedActionStyle}>Add to cart</button>}
+                ? <Link href={`/product/${product.slug}`} className={relatedActionClass}>Select options</Link>
+                : <button type="button" onClick={() => addToCart({ id: product.slug, title: product.name, image: product.image, href: `/product/${product.slug}`, price: product.price })} className={relatedActionClass}>Add to cart</button>}
             </article>)}
           </div>
         </section>}
