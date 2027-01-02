@@ -1,5 +1,6 @@
 @import "@fontsource/lato/400.css";
 @import "@fontsource/lato/700.css";
+@import "flag-icons/css/flag-icons.min.css";
 @import "tailwindcss";
 
 :root { color-scheme: light; --background: #fff; --foreground: #111827; --muted: #f3f4f6; --muted-foreground: #6b7280; --border: #e5e7eb; --ring: #2563eb; }

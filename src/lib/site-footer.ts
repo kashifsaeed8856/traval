@@ -5,8 +5,8 @@ export interface FooterLink {
 
 export const customerCareLinks: FooterLink[] = [
   { label: "Privacy Policy", href: "/privacy-policy/#privacy" },
-  { label: "Terms & Conditions", href: "/privacy-policy/#terms" },
-  { label: "Return & Refund Policy", href: "/privacy-policy/#returns" },
+  { label: "Terms & Conditions", href: "/terms-conditions/" },
+  { label: "Return & Refund Policy", href: "/return-refund-policy/" },
 ];
 
 // Add a verified URL when the brand's social destinations are supplied.

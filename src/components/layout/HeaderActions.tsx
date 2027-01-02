@@ -73,22 +73,23 @@ export function HeaderActions() {
         {searchOpen ? <X aria-hidden="true" className="size-[19px]" /> : <Search aria-hidden="true" className="size-[19px]" />}
       </button>
 
-      <span aria-label={`Cart subtotal ${cartTotal}`} className="inline-flex h-9 items-center gap-1.5 whitespace-nowrap px-1 text-[12px] font-bold tabular-nums text-zinc-950 sm:text-sm">
+      <button type="button" aria-label={`Open shopping bag preview. Cart subtotal ${cartTotal}`} aria-expanded={cartOpen} aria-controls="header-cart-panel" onClick={toggleCart} className="inline-flex h-9 items-center gap-1.5 whitespace-nowrap px-1 text-[12px] font-bold tabular-nums text-zinc-950 transition-colors hover:text-red-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-600 sm:text-sm">
         <ShoppingCart aria-hidden="true" className="size-[18px] shrink-0" />
         {cartTotal}
-      </span>
+      </button>
 
-      <button
-        type="button"
-        aria-label={`Open shopping bag, ${cartCount} items`}
-        aria-expanded={cartOpen}
-        aria-controls="header-cart-panel"
-        onClick={toggleCart}
+      <Link
+        href="/cart/"
+        aria-label={`View shopping cart, ${cartCount} items`}
+        onClick={() => {
+          setSearchOpen(false);
+          setCartOpen(false);
+        }}
         className="relative grid size-9 place-items-center rounded-full text-zinc-900 transition-colors hover:bg-zinc-100 hover:text-red-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-600 sm:size-10"
       >
         <ShoppingBag aria-hidden="true" className="size-[19px]" />
         {cartCount > 0 && <span className="absolute -right-0.5 -top-0.5 grid min-w-4 place-items-center rounded-full bg-red-600 px-1 text-[9px] font-bold leading-4 text-white">{cartCount}</span>}
-      </button>
+      </Link>
 
       {searchOpen && (
         <section id="header-search-panel" role="dialog" aria-label="Site search" className="absolute right-0 top-[calc(100%+18px)] z-50 w-[min(92vw,390px)] rounded-2xl border border-zinc-200 bg-white p-4 shadow-[0_20px_60px_rgba(0,0,0,0.16)] sm:p-5">

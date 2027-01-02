@@ -5,7 +5,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { ChevronDown, Menu, X } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { navigationItems } from "@/lib/site-navigation";
+import { isNavigationItemActive, navigationItems } from "@/lib/site-navigation";
 
 export function MobileNavigation() {
   const pathname = usePathname();
@@ -39,14 +39,17 @@ export function MobileNavigation() {
             }}
             className="absolute inset-x-0 top-full max-h-[calc(100dvh-76px)] overflow-y-auto border-t border-zinc-100 bg-white px-5 pb-6 pt-3 shadow-xl sm:px-7"
           >
-            {navigationItems.map((item) => item.items ? (
+            {navigationItems.map((item) => {
+              const active = isNavigationItemActive(item, pathname);
+
+              return item.items ? (
               <section key={item.id} className="border-b border-zinc-100">
                 <div className="flex min-h-12 items-center justify-between gap-3">
                   {item.href ? (
-                    <Link href={item.href} aria-current={pathname === item.href ? "page" : undefined} onClick={() => setIsOpen(false)} className={`text-xs font-bold uppercase tracking-[0.13em] transition-colors hover:text-red-600 ${pathname === item.href ? "text-red-600" : "text-zinc-900"}`}>
+                    <Link href={item.href} aria-current={active ? "page" : undefined} onClick={() => setIsOpen(false)} className={`text-xs font-bold uppercase tracking-[0.13em] transition-colors hover:text-red-600 ${active ? "text-red-600" : "text-zinc-900"}`}>
                       {item.label}
                     </Link>
-                  ) : <span className="text-xs font-bold uppercase tracking-[0.13em] text-zinc-900">{item.label}</span>}
+                  ) : <span className={`text-xs font-bold uppercase tracking-[0.13em] ${active ? "text-red-600" : "text-zinc-900"}`}>{item.label}</span>}
                   <button
                     type="button"
                     aria-label={`${expandedMenu === item.id ? "Close" : "Open"} ${item.label} categories`}
@@ -69,10 +72,11 @@ export function MobileNavigation() {
                 )}
               </section>
             ) : item.href ? (
-              <Link key={item.id} href={item.href} aria-current={pathname === item.href ? "page" : undefined} onClick={() => setIsOpen(false)} className={`flex min-h-12 items-center border-b border-zinc-100 text-xs font-bold uppercase tracking-[0.13em] transition-colors hover:text-red-600 ${pathname === item.href ? "text-red-600" : "text-zinc-900"}`}>
+              <Link key={item.id} href={item.href} aria-current={active ? "page" : undefined} onClick={() => setIsOpen(false)} className={`flex min-h-12 items-center border-b border-zinc-100 text-xs font-bold uppercase tracking-[0.13em] transition-colors hover:text-red-600 ${active ? "text-red-600" : "text-zinc-900"}`}>
                 {item.label}
               </Link>
-            ) : null)}
+            ) : null;
+            })}
             <div className="mt-5 grid gap-1 rounded-xl bg-zinc-50 px-4 py-4 text-xs text-zinc-500">
               <a className="font-semibold text-zinc-800" href="tel:+923434422398">+92 3434422398</a>
               <a href="mailto:info@salmansports.com">info@salmansports.com</a>

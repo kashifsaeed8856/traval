@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { ChevronDown } from "lucide-react";
-import { navigationItems } from "@/lib/site-navigation";
+import { isNavigationItemActive, navigationItems } from "@/lib/site-navigation";
 import { cn } from "@/lib/utils";
 
 export function Navigation() {
@@ -14,7 +14,7 @@ export function Navigation() {
   return (
     <nav aria-label="Main navigation" className="hidden min-w-0 h-full items-center justify-center gap-[clamp(0.7rem,1.1vw,1.25rem)] nav:flex">
       {navigationItems.map((item) => {
-        const active = item.href === pathname || Boolean(item.href && pathname.startsWith(`${item.href}/`)) || item.items?.some((link) => link.href === pathname);
+        const active = isNavigationItemActive(item, pathname);
         const expanded = openMenu === item.id;
 
         if (!item.items?.length && item.href) {
@@ -60,7 +60,10 @@ export function Navigation() {
                 <span className={cn("absolute inset-x-0 bottom-[18px] h-[2px] origin-left bg-red-600 transition-transform duration-200", active ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100")} />
               </Link>
             ) : (
-              <span className="whitespace-nowrap py-7 text-[9px] font-bold uppercase tracking-[0.08em] text-zinc-900 sm:text-[10px] xl:text-[11px]">{item.label}</span>
+              <span className={cn("group relative whitespace-nowrap py-7 text-[9px] font-bold uppercase tracking-[0.08em] sm:text-[10px] xl:text-[11px]", active || expanded ? "text-red-600" : "text-zinc-900")}>
+                {item.label}
+                <span className={cn("absolute inset-x-0 bottom-[18px] h-[2px] origin-left bg-red-600 transition-transform duration-200", active || expanded ? "scale-x-100" : "scale-x-0")} />
+              </span>
             )}
             <button
               type="button"

@@ -12,6 +12,19 @@ export interface NavigationItem {
   items?: NavigationLink[];
 }
 
+export function isNavigationItemActive(item: NavigationItem, pathname: string): boolean {
+  const matchesPath = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
+  const alternatePaths: Record<string, string[]> = {
+    football: ["/football"],
+    cricket: ["/cricket"],
+  };
+
+  return Boolean(
+    (item.href && matchesPath(item.href)) ||
+      alternatePaths[item.id]?.some(matchesPath),
+  );
+}
+
 export const navigationItems: NavigationItem[] = [
   {
     id: "sports",
@@ -22,7 +35,6 @@ export const navigationItems: NavigationItem[] = [
   {
     id: "sportswear",
     label: "Sportswear",
-    href: "/sportswear",
     items: catalogCategories.sportswear
       .filter(({ slug }) => slug !== "champions-trophy" && slug !== "fifa-wc-jerseys")
       .map(({ label, slug }) => ({ label: slug === "psl-jerseys" ? "PSL" : label, href: `/product-category/${slug}` })),
