@@ -47,7 +47,7 @@ export const navigationItems: NavigationItem[] = [
     href: "/casual",
     items: catalogCategories.casual.map(({ label, slug }) => ({ label, href: `/product-category/${slug}` })),
   },
-  { id: "custom-kits", label: "Custom kits", href: "/product-category/customized" },
+  { id: "custom-kits", label: "Custom kits", href: "/custom-kits/" },
 ];
 
 const searchCandidates = navigationItems.flatMap((item) => item.items ?? (item.href ? [{ label: item.label, href: item.href }] : []));

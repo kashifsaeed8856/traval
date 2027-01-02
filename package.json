@@ -13,6 +13,7 @@
   "dependencies": {
     "@fontsource-variable/geist": "^6.0.2",
     "@fontsource/lato": "^6.0.2",
+    "@fontsource/montserrat": "^6.0.2",
     "@gsap/react": "^2.1.2",
     "@hookform/resolvers": "^7.1.1",
     "@tanstack/react-query": "^5.109.0",

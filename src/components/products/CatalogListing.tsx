@@ -69,12 +69,12 @@ export function CatalogListing({ products, categorySlug, relatedProducts = [] }:
   return (
     <div className="mx-auto grid w-full max-w-[1500px] grid-cols-1 gap-8 px-4 py-8 sm:px-6 lg:grid-cols-[320px_minmax(0,1fr)] lg:gap-x-20 lg:px-8 lg:py-10 nav:w-[80vw] nav:max-w-none nav:px-5">
       <aside className="min-w-0">
-        <section aria-labelledby="categories-heading">
+        {categorySlug !== "customized" && <section aria-labelledby="categories-heading">
           <h2 id="categories-heading" className="mb-5 text-2xl font-semibold uppercase tracking-[0.01em] text-black sm:text-[28px]">Categories</h2>
           <ul className="grid grid-cols-2 gap-x-5 gap-y-2 text-[14px] leading-5 text-zinc-800 sm:text-[15px] lg:grid-cols-1 lg:gap-y-[7px]">
             {categories.map(([label, slug]) => <li key={slug}><Link href={`/product-category/${slug}`} className="transition-colors hover:text-red-600">{label}</Link></li>)}
           </ul>
-        </section>
+        </section>}
 
         {categorySlug === "baseball" ? <section aria-labelledby="filters-heading" className="mt-8 py-5">
           <h2 id="filters-heading" className="text-xl font-bold tracking-tight text-zinc-900">Filters</h2>
@@ -119,8 +119,8 @@ export function CatalogListing({ products, categorySlug, relatedProducts = [] }:
       </aside>
 
       <section aria-label="Products" className="min-w-0">
-        <div className="mb-7 flex flex-wrap items-center justify-between gap-4 border-b border-zinc-200 pb-5 text-[15px] text-zinc-600 sm:text-base">
-          <p aria-live="polite">Showing {start}–{end} of {sortedProducts.length} results</p>
+        <div className={`mb-7 flex flex-wrap items-center gap-4 border-b border-zinc-200 pb-5 text-[15px] text-zinc-600 sm:text-base ${categorySlug === "customized" ? "justify-end" : "justify-between"}`}>
+          {categorySlug !== "customized" && <p aria-live="polite">Showing {start}–{end} of {sortedProducts.length} results</p>}
           <label className="flex items-center gap-3">
             <span className="sr-only">Sort products</span>
             <select value={sort} onChange={(event) => { setSort(event.target.value); setPage(1); }} className="min-h-10 min-w-[190px] border-0 bg-transparent pr-7 text-[15px] text-zinc-700 outline-none focus-visible:ring-2 focus-visible:ring-red-600 sm:text-base">

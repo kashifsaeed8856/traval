@@ -1,17 +1,14 @@
 "use client";
 
-import { useState, type ReactNode } from "react";
+import { useState } from "react";
+import type { FAQEntry } from "@/lib/faqs";
 
-export interface FAQEntry {
-  question: string;
-  answer: ReactNode;
-}
 
-export function FAQsAccordion({ items }: { items: FAQEntry[] }) {
+export function FAQsAccordion({ items, className }: { items: FAQEntry[]; className?: string }) {
   const [openIndex, setOpenIndex] = useState<number | null>(null);
 
   return (
-    <section aria-label="Frequently asked questions" className="max-w-4xl divide-y divide-zinc-200 border-y border-zinc-200">
+    <section aria-label="Frequently asked questions" className={`max-w-4xl divide-y divide-zinc-200 border-y border-zinc-200 ${className ?? ""}`}>
       {items.map(({ question, answer }, index) => {
         const isOpen = openIndex === index;
         const questionId = `faq-question-${index}`;
@@ -29,8 +26,8 @@ export function FAQsAccordion({ items }: { items: FAQEntry[] }) {
               style={{ fontFamily: "Lato, sans-serif" }}
             >
               <span>{question}</span>
-              <span aria-hidden="true" className="grid size-7 shrink-0 place-items-center rounded-full border border-zinc-300 text-lg font-normal text-zinc-700">
-                {isOpen ? "−" : "+"}
+              <span aria-hidden="true" className={`grid size-7 shrink-0 place-items-center rounded-full border text-lg font-normal ${isOpen ? "border-[#f41c26] text-[#f41c26]" : "border-zinc-300 text-zinc-700"}`}>
+                {isOpen ? "\u2212" : "+"}
               </span>
             </button>
             <div id={answerId} role="region" aria-labelledby={questionId} hidden={!isOpen} className="pb-6 pr-10 text-[14px] font-normal leading-6 text-[#7a7a7a]" style={{ fontFamily: "Lato, sans-serif" }}>
@@ -42,3 +39,4 @@ export function FAQsAccordion({ items }: { items: FAQEntry[] }) {
     </section>
   );
 }
+

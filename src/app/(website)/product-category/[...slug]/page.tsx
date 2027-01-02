@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
 import { Suspense } from "react";
 import { CatalogListing } from "@/components/products/CatalogListing";
 import { SportsCategoryFrame } from "@/components/shared/SportsCategoryFrame";
@@ -34,6 +34,9 @@ const allCategories = [...new Map<string, CategoryPageCategory>([...configuredCa
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params;
+  if (slug.join("/") === "customized") {
+    return { alternates: { canonical: "/custom-kits/" }, title: "Custom Kits | Salman Sports" };
+  }
   const category = allCategories.find((item) => item.path === slug.join("/"));
   if (!category) return { title: "Product category", robots: { index: false, follow: true } };
   const productCount = catalogProducts.filter((product) => product.categorySlugs?.includes(category.slug)).length;
@@ -52,6 +55,8 @@ async function SourceCategoryContent({ params }: PageProps) {
     const linkSlug = product.categoryHref.split("/").filter(Boolean).at(-1);
     return product.categorySlugs?.includes(category.slug) || linkSlug === category.slug || product.category.toLowerCase().replaceAll(" ", "-") === category.slug;
   });
+
+  if (category.slug === "customized") permanentRedirect("/custom-kits/");
 
   return (
     <SportsCategoryFrame title={category.label}>

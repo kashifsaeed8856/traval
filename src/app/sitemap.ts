@@ -19,9 +19,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
   for (const group of Object.values(catalogCategories)) {
     for (const category of group) categoryPaths.add(category.slug);
   }
-  for (const category of categories) categoryPaths.add(sourcePath(category));
+  for (const category of categories) {
+    const path = sourcePath(category);
+    if (path !== "customized") categoryPaths.add(path);
+  }
 
-  const landingPaths = ["/", "/sportswear", "/teams", "/privacy-policy/", "/terms-conditions/", "/return-refund-policy/", "/faqs/", "/contact-us/"];
+  const landingPaths = ["/", "/sportswear", "/custom-kits/", "/teams", "/privacy-policy/", "/terms-conditions/", "/return-refund-policy/", "/faqs/", "/contact-us/"];
   const categoryEntries = [...categoryPaths].map((path) => ({
     url: `${siteUrl}/product-category/${path.split("/").map(encodeURIComponent).join("/")}`,
     changeFrequency: "weekly" as const,
